@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>试用期述职报告 — 曹鑫 · 苏科智能</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,800&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* === CSS CUSTOM PROPERTIES (THEME) ===
+           Dark Tech · 深色科技风
+           Main accent: Cyan #00C8FF
+           Warm accent: Coral #FF7040
+           Life accent: Mint #00E5A0
+        ================================================ */
+        :root {
+            --bg-primary:     #060B18;
+            --bg-card:        rgba(255, 255, 255, 0.04);
+            --accent-cyan:    #00C8FF;
+            --accent-orange:  #FF7040;
+            --accent-green:   #00E5A0;
+            --text-primary:   #E0EAF8;
+            --text-secondary: #8899BB;
+            --text-muted:     #3D5070;
+            --border-default: rgba(0, 200, 255, 0.12);
+            --border-active:  rgba(0, 200, 255, 0.35);
+            --font-display:   'DM Sans', 'Noto Sans SC', sans-serif;
+            --font-body:      'Noto Sans SC', 'DM Sans', sans-serif;
+            --font-mono:      'JetBrains Mono', monospace;
+            --ease-out:       cubic-bezier(0.16, 1, 0.3, 1);
+            --duration:       0.65s;
+            /* viewport-base variables */
+            --stage-bg:       #060B18;
+            --slide-bg:       #060B18;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* === VIEWPORT-BASE.CSS (MANDATORY — DO NOT MODIFY) === */
+        html, body {
+            width: 100%; height: 100%;
+            margin: 0; overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+        .deck-viewport {
+            position: fixed; inset: 0;
+            overflow: hidden;
+            background: var(--stage-bg, #000);
+        }
+        .deck-stage {
+            position: absolute; left: 0; top: 0;
+            width: 1920px; height: 1080px;
+            overflow: hidden;
+            transform-origin: 0 0;
+            background: var(--slide-bg, #fff);
+        }
+        .slide {
+            position: absolute; inset: 0;
+            width: 1920px; height: 1080px;
+            overflow: hidden; display: block;
+            visibility: hidden; opacity: 0;
+            pointer-events: none;
+            background: var(--slide-bg, #fff);
+        }
+        .slide.active, .slide.visible {
+            visibility: visible; opacity: 1;
+            pointer-events: auto; z-index: 1;
+        }
+        img, video, canvas, svg {
+            max-width: 100%; max-height: 100%;
+        }
+        .deck-controls {
+            position: fixed; left: 50%; bottom: 22px;
+            transform: translateX(-50%);
+            z-index: 1000;
+        }
+        @media print {
+            html, body { width: 1920px; height: auto; overflow: visible; }
+            .deck-viewport { position: static; overflow: visible; }
+            .deck-stage { position: static; width: auto; height: auto; transform: none !important; }
+            .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; }
+            .slide:last-child { break-after: auto; }
+            .deck-controls, .progress-bar, .slide-counter, .edit-hotzone, .edit-toggle { display: none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+        }
+        /* === END VIEWPORT-BASE.CSS === */
+
+        /* === ANIMATION SYSTEM === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity var(--duration) var(--ease-out),
+                        transform var(--duration) var(--ease-out);
+        }
+        .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+        .reveal:nth-child(1) { transition-delay: 0.04s; }
+        .reveal:nth-child(2) { transition-delay: 0.14s; }
+        .reveal:nth-child(3) { transition-delay: 0.24s; }
+        .reveal:nth-child(4) { transition-delay: 0.34s; }
+        .reveal:nth-child(5) { transition-delay: 0.44s; }
+        .reveal:nth-child(6) { transition-delay: 0.54s; }
+
+        .reveal-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out); }
+        .slide.visible .reveal-up { opacity: 1; transform: translateY(0); }
+        .reveal-up:nth-child(1) { transition-delay: 0.08s; }
+        .reveal-up:nth-child(2) { transition-delay: 0.16s; }
+        .reveal-up:nth-child(3) { transition-delay: 0.24s; }
+        .reveal-up:nth-child(4) { transition-delay: 0.32s; }
+        .reveal-up:nth-child(5) { transition-delay: 0.40s; }
+        .reveal-up:nth-child(6) { transition-delay: 0.48s; }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; }
+            50%       { opacity: 0.4; }
+        }
+        @keyframes gradient-shift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* === BACKGROUND UTILITIES === */
+        .bg-grid {
+            position: absolute; inset: 0; pointer-events: none;
+            background-image:
+                linear-gradient(rgba(0,200,255,0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,200,255,0.035) 1px, transparent 1px);
+            background-size: 64px 64px;
+        }
+        .bg-radial {
+            position: absolute; inset: 0; pointer-events: none;
+            background:
+                radial-gradient(ellipse at 15% 50%, rgba(0,100,220,0.10) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(0,200,255,0.07) 0%, transparent 40%);
+        }
+        .glow { position: absolute; border-radius: 50%; filter: blur(90px); pointer-events: none; }
+
+        /* === GLOBAL CHROME ELEMENTS === */
+        .slide-num {
+            position: absolute; right: 80px; bottom: 56px;
+            font-family: var(--font-mono); font-size: 22px;
+            color: var(--text-muted); letter-spacing: 0.12em;
+        }
+        .section-tag {
+            position: absolute; top: 58px; right: 80px;
+            font-family: var(--font-mono); font-size: 18px;
+            color: var(--accent-cyan); letter-spacing: 0.18em;
+            text-transform: uppercase; opacity: 0.65;
+        }
+        .left-bar {
+            position: absolute; left: 0; top: 0;
+            width: 5px; height: 100%;
+            background: linear-gradient(180deg, transparent 5%, var(--accent-cyan) 35%, var(--accent-orange) 65%, transparent 95%);
+        }
+
+        /* === SHARED LAYOUT ATOMS === */
+        .section-label {
+            font-family: var(--font-mono); font-size: 21px;
+            color: var(--accent-cyan); letter-spacing: 0.22em;
+            text-transform: uppercase; margin-bottom: 22px;
+        }
+        .slide-h2 {
+            font-family: var(--font-body); font-size: 68px;
+            font-weight: 900; color: var(--text-primary);
+            line-height: 1.15; margin-bottom: 14px;
+        }
+        .slide-subtitle {
+            font-family: var(--font-body); font-size: 28px;
+            color: var(--text-secondary); line-height: 1.65;
+            margin-bottom: 52px;
+        }
+        .url-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: rgba(0,200,255,0.07);
+            border: 1px solid rgba(0,200,255,0.22);
+            border-radius: 8px; padding: 11px 22px;
+            font-family: var(--font-mono); font-size: 21px;
+            color: var(--accent-cyan);
+        }
+        .url-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--accent-cyan);
+            animation: pulse-dot 1.8s ease-in-out infinite;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(0,200,255,0.09);
+            border: 1px solid rgba(0,200,255,0.2);
+            border-radius: 6px; padding: 5px 14px;
+            font-family: var(--font-mono); font-size: 19px;
+            color: var(--accent-cyan);
+        }
+        .tag.orange { background: rgba(255,112,64,0.09); border-color: rgba(255,112,64,0.22); color: var(--accent-orange); }
+        .tag.green  { background: rgba(0,229,160,0.09); border-color: rgba(0,229,160,0.22); color: var(--accent-green); }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 18px; padding: 36px 44px;
+        }
+        .card.active-border { border-color: var(--border-active); }
+        .bullet-list { display: flex; flex-direction: column; gap: 20px; }
+        .bullet-item {
+            display: flex; align-items: flex-start; gap: 20px;
+            font-family: var(--font-body); font-size: 27px;
+            color: var(--text-primary); line-height: 1.6;
+        }
+        .bullet-dot {
+            width: 9px; height: 9px; border-radius: 50%;
+            background: var(--accent-cyan); flex-shrink: 0; margin-top: 10px;
+        }
+        .bullet-dot.orange { background: var(--accent-orange); }
+        .bullet-dot.green  { background: var(--accent-green); }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
+        .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+
+        /* === CONTENT SLIDE WRAPPER === */
+        .content-wrap {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            padding: 76px 156px;
+            position: relative;
+        }
+
+        /* =============================================
+           SLIDE 1 — TITLE
+           ============================================= */
+        .slide-title {
+            display: flex; flex-direction: column;
+            justify-content: center;
+            padding: 0 0 0 156px;
+        }
+        .slide-title .bg-letters {
+            position: absolute; right: 0px; top: -60px;
+            font-family: 'DM Sans', sans-serif; font-size: 560px;
+            font-weight: 800; color: rgba(0,200,255,0.025);
+            line-height: 1; user-select: none; letter-spacing: -0.04em;
+        }
+        .slide-title .eyebrow {
+            font-family: var(--font-mono); font-size: 24px;
+            color: var(--accent-cyan); letter-spacing: 0.28em;
+            text-transform: uppercase; margin-bottom: 36px;
+        }
+        .slide-title h1 {
+            font-family: var(--font-body); font-size: 108px;
+            font-weight: 900; color: var(--text-primary);
+            line-height: 1.1; margin-bottom: 44px;
+        }
+        .slide-title .rule {
+            width: 100px; height: 4px; margin-bottom: 44px;
+            background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-orange) 100%);
+        }
+        .slide-title .meta-row { display: flex; gap: 56px; }
+        .slide-title .meta-item { display: flex; flex-direction: column; gap: 6px; }
+        .slide-title .meta-lbl {
+            font-family: var(--font-mono); font-size: 19px;
+            color: var(--text-muted); letter-spacing: 0.1em;
+        }
+        .slide-title .meta-val {
+            font-family: var(--font-body); font-size: 30px;
+            font-weight: 700; color: var(--text-primary);
+        }
+        .slide-title .rings {
+            position: absolute; right: 100px; top: 80px;
+            width: 340px; height: 340px;
+        }
+        .slide-title .rings::before {
+            content: ''; position: absolute; inset: 0;
+            border: 1px solid rgba(0,200,255,0.1); border-radius: 50%;
+        }
+        .slide-title .rings::after {
+            content: ''; position: absolute; inset: 36px;
+            border: 1px solid rgba(0,200,255,0.06); border-radius: 50%;
+        }
+
+        /* =============================================
+           SLIDE 2 — AGENDA
+           ============================================= */
+        .agenda-wrap {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; padding: 0 156px;
+        }
+        .agenda-title {
+            font-family: var(--font-body); font-size: 48px;
+            font-weight: 700; color: var(--text-secondary);
+            margin-bottom: 72px; letter-spacing: 0.04em;
+        }
+        .agenda-grid { display: flex; gap: 52px; }
+        .agenda-card {
+            flex: 1; background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 22px; padding: 52px 48px;
+            position: relative; overflow: hidden;
+        }
+        .agenda-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+        }
+        .agenda-card:nth-child(1)::before { background: var(--accent-cyan); }
+        .agenda-card:nth-child(2)::before { background: var(--accent-orange); }
+        .agenda-card:nth-child(3)::before { background: var(--accent-green); }
+        .agenda-num {
+            font-family: 'DM Sans', sans-serif; font-size: 96px;
+            font-weight: 800; line-height: 1; margin-bottom: 28px;
+            opacity: 0.12;
+        }
+        .agenda-card:nth-child(1) .agenda-num { color: var(--accent-cyan); }
+        .agenda-card:nth-child(2) .agenda-num { color: var(--accent-orange); }
+        .agenda-card:nth-child(3) .agenda-num { color: var(--accent-green); }
+        .agenda-card h3 {
+            font-family: var(--font-body); font-size: 48px;
+            font-weight: 900; color: var(--text-primary); margin-bottom: 18px;
+        }
+        .agenda-card p {
+            font-family: var(--font-body); font-size: 25px;
+            color: var(--text-secondary); line-height: 1.75;
+        }
+
+        /* =============================================
+           SLIDE 5 — ROADMAP STEPS
+           ============================================= */
+        .step-list { display: flex; flex-direction: column; gap: 28px; }
+        .step-row {
+            display: flex; align-items: center; gap: 44px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 18px; padding: 32px 44px;
+        }
+        .step-badge {
+            width: 76px; height: 76px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'DM Sans', sans-serif; font-size: 34px;
+            font-weight: 800; color: #060B18; flex-shrink: 0;
+        }
+        .step-badge-1 { background: var(--accent-cyan); }
+        .step-badge-2 { background: var(--accent-orange); }
+        .step-badge-3 { background: var(--accent-green); }
+        .step-row h4 {
+            font-family: var(--font-body); font-size: 34px;
+            font-weight: 700; color: var(--text-primary); margin-bottom: 8px;
+        }
+        .step-row p {
+            font-family: var(--font-body); font-size: 25px;
+            color: var(--text-secondary); line-height: 1.55;
+        }
+
+        /* =============================================
+           SLIDE 6 — STATS
+           ============================================= */
+        .stat-row { display: flex; gap: 40px; }
+        .stat-card {
+            flex: 1; background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 20px; padding: 44px 48px; text-align: center;
+        }
+        .stat-lbl {
+            font-family: var(--font-body); font-size: 24px;
+            color: var(--text-secondary); margin-bottom: 24px;
+        }
+        .stat-nums {
+            display: flex; align-items: baseline;
+            justify-content: center; gap: 10px;
+        }
+        .stat-from {
+            font-family: 'DM Sans', sans-serif; font-size: 58px;
+            font-weight: 800; color: var(--text-muted);
+            text-decoration: line-through;
+            text-decoration-color: rgba(255,112,64,0.5);
+        }
+        .stat-arr { font-size: 38px; color: var(--text-muted); }
+        .stat-to {
+            font-family: 'DM Sans', sans-serif; font-size: 76px;
+            font-weight: 800; color: var(--accent-cyan);
+        }
+        .stat-delta {
+            font-family: var(--font-body); font-size: 26px;
+            color: var(--accent-cyan); margin-top: 10px; font-weight: 700;
+        }
+
+        /* =============================================
+           SLIDE 8 — BEFORE / AFTER
+           ============================================= */
+        .compare-grid {
+            display: grid;
+            grid-template-columns: 1fr 72px 1fr;
+            align-items: stretch;
+        }
+        .compare-col {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 18px; padding: 40px 44px;
+        }
+        .compare-col.target { border-color: var(--border-active); }
+        .compare-head {
+            font-family: var(--font-body); font-size: 26px;
+            font-weight: 700; margin-bottom: 28px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .compare-head.current { color: var(--text-secondary); }
+        .compare-head.target  { color: var(--accent-cyan); }
+        .compare-arrow {
+            display: flex; align-items: center;
+            justify-content: center; font-size: 34px;
+            color: var(--text-muted); opacity: 0.5;
+        }
+
+        /* =============================================
+           SLIDE 10 — ROBOT CARDS
+           ============================================= */
+        .robot-row { display: flex; gap: 56px; margin-top: 8px; }
+        .robot-card {
+            flex: 1; background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 22px; padding: 56px 52px;
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .robot-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+        }
+        .robot-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent-cyan), transparent); }
+        .robot-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent-orange), transparent); }
+        .robot-icon { font-size: 80px; margin-bottom: 28px; display: block; }
+        .robot-name {
+            font-family: var(--font-body); font-size: 56px;
+            font-weight: 900; color: var(--text-primary); margin-bottom: 12px;
+        }
+        .robot-en {
+            font-family: var(--font-mono); font-size: 24px;
+            color: var(--accent-cyan); margin-bottom: 28px; letter-spacing: 0.1em;
+        }
+        .robot-card:nth-child(2) .robot-en { color: var(--accent-orange); }
+        .robot-desc {
+            font-family: var(--font-body); font-size: 25px;
+            color: var(--text-secondary); line-height: 1.75;
+        }
+
+        /* =============================================
+           SLIDE 12 — SUGGESTIONS
+           ============================================= */
+        .suggest-list { display: flex; flex-direction: column; gap: 36px; }
+        .suggest-row {
+            display: flex; gap: 36px; align-items: flex-start;
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: 18px; padding: 40px 48px;
+        }
+        .suggest-n {
+            font-family: 'DM Sans', sans-serif; font-size: 68px;
+            font-weight: 800; color: rgba(0,200,255,0.12);
+            line-height: 1; flex-shrink: 0; width: 76px;
+        }
+        .suggest-txt {
+            font-family: var(--font-body); font-size: 32px;
+            color: var(--text-primary); line-height: 1.7; padding-top: 6px;
+        }
+
+        /* =============================================
+           SLIDE 13 — CLOSING
+           ============================================= */
+        .closing-wrap {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center; padding: 0 220px;
+        }
+        .closing-big {
+            font-family: var(--font-body); font-size: 160px;
+            font-weight: 900; line-height: 1; margin-bottom: 44px;
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--text-primary) 50%, var(--accent-orange) 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text; background-clip: text;
+            color: transparent;
+            animation: gradient-shift 4s ease infinite;
+        }
+        .closing-sub {
+            font-family: var(--font-body); font-size: 34px;
+            color: var(--text-secondary); line-height: 1.75; margin-bottom: 56px;
+        }
+        .tag-row { display: flex; gap: 28px; justify-content: center; }
+
+        /* =============================================
+           FLOW ROW (Slide 4)
+           ============================================= */
+        .flow-row { display: flex; align-items: center; margin-bottom: 36px; }
+        .flow-step {
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            text-align: center;
+            background: rgba(0,200,255,0.06);
+            border: 1px solid rgba(0,200,255,0.18);
+            border-radius: 14px; padding: 24px 20px;
+        }
+        .flow-step-num {
+            font-family: var(--font-mono); font-size: 18px;
+            color: var(--accent-cyan); margin-bottom: 6px;
+        }
+        .flow-step-lbl {
+            font-family: var(--font-body); font-size: 26px;
+            font-weight: 600; color: var(--text-primary);
+        }
+        .flow-arrow {
+            width: 52px; height: 2px; flex-shrink: 0;
+            background: linear-gradient(90deg, rgba(0,200,255,0.4), rgba(0,200,255,0.08));
+            position: relative;
+        }
+        .flow-arrow::after {
+            content: '▸'; position: absolute;
+            right: -12px; top: 50%; transform: translateY(-50%);
+            color: var(--accent-cyan); font-size: 18px; opacity: 0.55;
+        }
+
+        /* =============================================
+           PROGRESS BAR + COUNTER + EDIT
+           ============================================= */
+        .progress-bar {
+            position: fixed; bottom: 0; left: 0; height: 3px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-orange));
+            transition: width 0.4s var(--ease-out); z-index: 2000;
+        }
+        .slide-counter {
+            position: fixed; bottom: 28px; right: 38px;
+            font-family: var(--font-mono); font-size: 17px;
+            color: rgba(255,255,255,0.28); z-index: 2000; letter-spacing: 0.12em;
+        }
+        .edit-hotzone {
+            position: fixed; top: 0; left: 0;
+            width: 80px; height: 80px; z-index: 10000; cursor: pointer;
+        }
+        .edit-toggle {
+            position: fixed; top: 18px; left: 18px;
+            background: rgba(0,200,255,0.12);
+            border: 1px solid rgba(0,200,255,0.28);
+            border-radius: 8px; color: var(--accent-cyan);
+            font-size: 17px; padding: 7px 15px; cursor: pointer;
+            z-index: 10001; opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease; font-family: var(--font-mono);
+        }
+        .edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+        [contenteditable="true"] { outline: 2px solid rgba(0,200,255,0.45); border-radius: 3px; }
+    </style>
+</head>
+<body>
+<div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+        <!-- ========================================
+             SLIDE 01 · TITLE
+             ======================================== -->
+        <section class="slide slide-title active" id="slide-1">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:640px;height:640px;background:rgba(0,120,220,0.09);top:-240px;right:-80px;"></div>
+            <div class="glow" style="width:440px;height:440px;background:rgba(0,200,255,0.05);bottom:-120px;left:160px;"></div>
+            <div class="left-bar"></div>
+            <div class="rings"></div>
+            <div class="bg-letters">AI</div>
+
+            <div class="eyebrow reveal">述职报告 &nbsp;/&nbsp; PERFORMANCE REVIEW</div>
+            <h1 class="reveal">试用期<br/>述职报告</h1>
+            <div class="rule reveal"></div>
+            <div class="meta-row reveal">
+                <div class="meta-item">
+                    <span class="meta-lbl">报告人</span>
+                    <span class="meta-val">曹鑫</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">岗位</span>
+                    <span class="meta-val">架构师</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-lbl">汇报内容</span>
+                    <span class="meta-val">AI 基建 &nbsp;·&nbsp; 研发优化 &nbsp;·&nbsp; 业务创新</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 02 · AGENDA
+             ======================================== -->
+        <section class="slide" id="slide-2">
+            <div class="bg-grid"></div>
+            <div class="agenda-wrap">
+                <div class="agenda-title reveal">目录</div>
+                <div class="agenda-grid">
+                    <div class="agenda-card reveal">
+                        <div class="agenda-num">01</div>
+                        <h3>AI 基建</h3>
+                        <p>大模型调用平台<br/>知识库平台<br/>AI 推进规划</p>
+                    </div>
+                    <div class="agenda-card reveal">
+                        <div class="agenda-num">02</div>
+                        <h3>研发优化</h3>
+                        <p>官网性能优化<br/>部署架构升级<br/>研发流程规划</p>
+                    </div>
+                    <div class="agenda-card reveal">
+                        <div class="agenda-num">03</div>
+                        <h3>业务创新</h3>
+                        <p>遥感地图 3D 模型</p>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-num">02 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 03 · AI基建 — 大模型平台
+             ======================================== -->
+        <section class="slide" id="slide-3">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:500px;height:500px;background:rgba(0,200,255,0.06);top:-160px;right:-60px;"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">AI 基建 · 01</div>
+                <div class="slide-h2 reveal">大模型调用平台</div>
+                <div class="slide-subtitle reveal">统一接入大模型，统一管理每位员工 token 使用情况</div>
+
+                <div class="two-col" style="flex:1;align-items:start;">
+                    <!-- 列1：管理端地址 + 密钥获取 + 接入文档 -->
+                    <div class="reveal" style="display:flex;flex-direction:column;gap:24px;">
+                        <div class="card">
+                            <div style="font-family:var(--font-body);font-size:24px;color:var(--text-secondary);margin-bottom:14px;">管理端地址</div>
+                            <div class="url-badge"><div class="url-dot"></div>https://model.sensekernel.com</div>
+                        </div>
+                        <div class="card">
+                            <div style="font-family:var(--font-body);font-size:24px;color:var(--text-secondary);margin-bottom:14px;">密钥获取</div>
+                            <div style="font-family:var(--font-body);font-size:28px;color:var(--text-primary);line-height:1.6;">
+                                员工通过 <strong style="color:var(--accent-cyan);">飞书机器人</strong> 获取个人密钥
+                            </div>
+                        </div>
+                        <div class="card" style="border-color:rgba(0,200,255,0.22);">
+                            <div style="font-family:var(--font-body);font-size:24px;color:var(--text-secondary);margin-bottom:14px;">接入文档</div>
+                            <div style="font-family:var(--font-body);font-size:26px;color:var(--text-primary);line-height:1.6;margin-bottom:20px;">
+                                提供 <strong style="color:var(--accent-cyan);">TRAE</strong>、<strong style="color:var(--accent-cyan);">WorkBuddy</strong>、<strong style="color:var(--accent-cyan);">Claude Code</strong>、<strong style="color:var(--accent-cyan);">Codex</strong> 的接入
+                            </div>
+                            <a href="https://z0wz69ddxgg.feishu.cn/wiki/DckHwdizvitN8RkSeGMckfxInZb"
+                               target="_blank" rel="noopener noreferrer"
+                               onclick="event.stopPropagation()"
+                               style="display:inline-flex;align-items:center;gap:10px;
+                                      background:rgba(0,200,255,0.08);
+                                      border:1px solid rgba(0,200,255,0.28);
+                                      border-radius:8px;padding:9px 18px;
+                                      font-family:'JetBrains Mono',monospace;font-size:19px;
+                                      color:var(--accent-cyan);text-decoration:none;
+                                      transition:background 0.2s,border-color 0.2s;"
+                               onmouseenter="this.style.background='rgba(0,200,255,0.15)';this.style.borderColor='rgba(0,200,255,0.5)'"
+                               onmouseleave="this.style.background='rgba(0,200,255,0.08)';this.style.borderColor='rgba(0,200,255,0.28)'">
+                                <div class="url-dot"></div>文档地址 ↗
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 列2：已接入模型 -->
+                    <div class="reveal">
+                        <div class="card">
+                            <div style="font-family:var(--font-body);font-size:24px;color:var(--text-secondary);margin-bottom:24px;">已接入模型</div>
+                            <div class="bullet-list">
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>
+                                    接入 <strong style="color:var(--accent-cyan);">智谱系全部模型</strong>，覆盖全系列能力
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>
+                                    最强国产编码模型 <strong style="color:var(--accent-cyan);">GLM-5.2</strong>
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>
+                                    多模态模型 <strong style="color:var(--accent-cyan);">GLM-5V-Turbo</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">AI INFRA</div>
+            <div class="slide-num">03 / 14</div>
+
+            <!-- 右下角堆叠缩略图 -->
+            <div id="mp-thumb"
+                 style="position:absolute;right:96px;bottom:96px;width:230px;cursor:pointer;z-index:10;"
+                 onclick="mpOpen(0)">
+                <!-- 最底层卡片（模型密钥） -->
+                <img src="images/modelPage/获取模型密钥.png" alt=""
+                     style="position:absolute;top:-22px;left:26px;width:100%;
+                            border-radius:10px;border:1px solid rgba(0,200,255,0.10);
+                            opacity:0.45;box-shadow:0 4px 16px rgba(0,0,0,0.4);
+                            transform:rotate(4.5deg);">
+                <!-- 中间卡片（令牌管理） -->
+                <img src="images/modelPage/令牌管理.png" alt=""
+                     style="position:absolute;top:-12px;left:14px;width:100%;
+                            border-radius:10px;border:1px solid rgba(0,200,255,0.15);
+                            opacity:0.65;box-shadow:0 8px 28px rgba(0,0,0,0.55);
+                            transform:rotate(2.5deg);">
+                <!-- 前面卡片（AI 数据看板） -->
+                <img src="images/modelPage/AI 数据看板.png" alt=""
+                     style="position:relative;z-index:2;width:100%;display:block;
+                            border-radius:10px;border:1px solid rgba(0,200,255,0.32);
+                            box-shadow:0 14px 44px rgba(0,0,0,0.65);
+                            transform:rotate(-1.5deg);
+                            transition:transform 0.2s ease,box-shadow 0.2s ease;"
+                     onmouseenter="this.style.transform='rotate(-1.5deg) scale(1.03)';this.style.boxShadow='0 20px 56px rgba(0,200,255,0.25)'"
+                     onmouseleave="this.style.transform='rotate(-1.5deg)';this.style.boxShadow='0 14px 44px rgba(0,0,0,0.65)'">
+                <!-- 提示文字 -->
+                <div style="position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);
+                            font-family:'JetBrains Mono',monospace;font-size:15px;
+                            color:#3D5070;white-space:nowrap;letter-spacing:0.1em;">
+                    点击查看 ↗
+                </div>
+            </div>
+
+            <!-- 灯箱遮罩（覆盖整张幻灯片） -->
+            <div id="mp-lightbox"
+                 style="position:absolute;inset:0;background:rgba(3,6,16,0.93);
+                        z-index:60;display:none;align-items:center;justify-content:center;"
+                 onclick="if(event.target===this)mpClose()">
+
+                <!-- 关闭 -->
+                <button onclick="mpClose()"
+                        style="position:absolute;top:36px;right:52px;
+                               background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);
+                               border-radius:8px;color:#E0EAF8;font-size:26px;
+                               width:48px;height:48px;cursor:pointer;line-height:1;
+                               transition:background 0.15s;">✕</button>
+
+                <!-- 上一张 -->
+                <button onclick="mpStep(-1)"
+                        style="position:absolute;left:52px;top:50%;transform:translateY(-50%);
+                               background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.25);
+                               border-radius:50%;color:#00C8FF;font-size:36px;
+                               width:60px;height:60px;cursor:pointer;line-height:1;
+                               transition:background 0.15s;">‹</button>
+
+                <!-- 图片 -->
+                <img id="mp-img" src="" alt=""
+                     style="max-width:1520px;max-height:860px;
+                            border-radius:12px;box-shadow:0 28px 80px rgba(0,0,0,0.8);
+                            object-fit:contain;display:block;">
+
+                <!-- 下一张 -->
+                <button onclick="mpStep(1)"
+                        style="position:absolute;right:52px;top:50%;transform:translateY(-50%);
+                               background:rgba(0,200,255,0.1);border:1px solid rgba(0,200,255,0.25);
+                               border-radius:50%;color:#00C8FF;font-size:36px;
+                               width:60px;height:60px;cursor:pointer;line-height:1;
+                               transition:background 0.15s;">›</button>
+
+                <!-- 指示点 -->
+                <div style="position:absolute;bottom:44px;left:50%;transform:translateX(-50%);
+                            display:flex;gap:14px;align-items:center;">
+                    <div id="mp-dot-0" style="width:9px;height:9px;border-radius:50%;
+                                              background:#00C8FF;transition:background 0.2s;"></div>
+                    <div id="mp-dot-1" style="width:9px;height:9px;border-radius:50%;
+                                              background:rgba(255,255,255,0.22);transition:background 0.2s;"></div>
+                    <div id="mp-dot-2" style="width:9px;height:9px;border-radius:50%;
+                                              background:rgba(255,255,255,0.22);transition:background 0.2s;"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 04 · AI基建 — 知识库平台
+             ======================================== -->
+        <section class="slide" id="slide-4">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">AI 基建 · 02</div>
+                <div class="slide-h2 reveal">知识库平台</div>
+
+                <div class="reveal" style="margin-bottom:32px;">
+                    <div class="flow-row">
+                        <div class="flow-step"><span class="flow-step-num">STEP 1</span><span class="flow-step-lbl">创建知识库</span></div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-step"><span class="flow-step-num">STEP 2</span><span class="flow-step-lbl">导入文件</span></div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-step"><span class="flow-step-num">STEP 3</span><span class="flow-step-lbl">配置智能体</span></div>
+                        <div class="flow-arrow"></div>
+                        <div class="flow-step"><span class="flow-step-num">STEP 4</span><span class="flow-step-lbl">机器人回答问题</span></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+                        <div class="tag">已创建</div>
+                        <div style="font-family:var(--font-body);font-size:25px;color:var(--text-secondary);">苏科智能知识库 — 公司基础信息 · 行政财务制度</div>
+                        <div class="url-badge" style="margin-left:auto;"><div class="url-dot"></div>14.18.115.197:8080</div>
+                    </div>
+                </div>
+
+                <div class="reveal" style="flex:1;">
+                    <div style="font-family:var(--font-body);font-size:38px;color:var(--text-secondary);margin-bottom:20px;margin-top:50px;letter-spacing:0.04em;">可扩展应用场景</div>
+                    <div class="three-col">
+                        <div class="card">
+                            <div style="font-family:var(--font-mono);font-size:18px;color:var(--accent-cyan);margin-bottom:10px;">场景 01</div>
+                            <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">地灾项目智能问答</div>
+                            <div style="font-family:var(--font-body);font-size:21px;color:var(--text-secondary);line-height:1.6;">监测数据解读 / 应急预案查询</div>
+                        </div>
+                        <div class="card">
+                            <div style="font-family:var(--font-mono);font-size:18px;color:var(--accent-orange);margin-bottom:10px;">场景 02</div>
+                            <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">项目文档库</div>
+                            <div style="font-family:var(--font-body);font-size:21px;color:var(--text-secondary);line-height:1.6;">招标文件 / 技术方案 / 验收报告</div>
+                        </div>
+                        <div class="card">
+                            <div style="font-family:var(--font-mono);font-size:18px;color:var(--accent-green);margin-bottom:10px;">场景 03</div>
+                            <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:8px;">业务 SOP 知识库</div>
+                            <div style="font-family:var(--font-body);font-size:21px;color:var(--text-secondary);line-height:1.6;">标准作业流程问答</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">AI INFRA</div>
+            <div class="slide-num">04 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 05 · AI 基建 — AI 机器人
+             ======================================== -->
+        <section class="slide" id="slide-5">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:520px;height:520px;background:rgba(0,200,255,0.06);top:-160px;right:-60px;"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">AI 基建 · 03</div>
+                <div class="slide-h2 reveal">AI 机器人</div>
+                <div style="display:flex;align-items:center;gap:20px;margin-bottom:32px;" class="reveal">
+                    <div class="tag">个人模型密钥查询</div>
+                    <div class="tag">知识库内容问答</div>
+                    <div class="tag orange">AI入口</div>
+                    <div style="font-family:var(--font-body);font-size:24px;color:var(--text-secondary);margin-left:8px;">
+                        通过飞书机器人即可完成智能查询与问答
+                    </div>
+                </div>
+                <!-- 瀑布流：4列，col1/col2各排2图，col3/col4各排1图；宽度固定，高度自然 -->
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;margin-top:4px;" class="reveal">
+
+                    <!-- 第1列：图1 + 图2 -->
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <img src="images/aibot/1.使命和愿景.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                        <img src="images/aibot/2.上班时间.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                    </div>
+
+                    <!-- 第2列：图3 + 图4 -->
+                    <div style="display:flex;flex-direction:column;gap:16px;">
+                        <img src="images/aibot/3.模型密钥.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                        <img src="images/aibot/4.迟到.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                    </div>
+
+                    <!-- 第3列：图5 -->
+                    <div>
+                        <img src="images/aibot/5.出差流程.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                    </div>
+
+                    <!-- 第4列：图6 -->
+                    <div>
+                        <img src="images/aibot/6.出差补贴.png" alt=""
+                             style="width:100%;height:auto;display:block;border-radius:10px;">
+                    </div>
+
+                </div>
+            </div>
+            <div class="section-tag">AI INFRA</div>
+            <div class="slide-num">05 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 06 · AI 推进路径
+             ======================================== -->
+        <section class="slide" id="slide-6">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:700px;height:700px;background:rgba(0,229,160,0.05);bottom:-280px;right:-180px;"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">AI 基建 · 规划</div>
+                <div class="slide-h2 reveal">AI 推进路径</div>
+                <div class="slide-subtitle reveal">从工具引入到企业数字员工，三步构建 AI 能力体系</div>
+
+                <div class="step-list">
+                    <div class="step-row reveal">
+                        <div class="step-badge step-badge-1">1</div>
+                        <div>
+                            <h4>让大家开始使用 AI</h4>
+                            <p>统一引入大模型，做好 AI 工具的宣传与使用培训</p>
+                        </div>
+                        <div class="tag" style="margin-left:auto;white-space:nowrap;flex-shrink:0;">当前阶段</div>
+                    </div>
+                    <div class="step-row reveal">
+                        <div class="step-badge step-badge-2">2</div>
+                        <div>
+                            <h4>个人 Agent 协助工作</h4>
+                            <p>大家通过自己的 Agent 协助完成工作，显著提升效率</p>
+                        </div>
+                        <div class="tag orange" style="margin-left:auto;white-space:nowrap;flex-shrink:0;">规划中</div>
+                    </div>
+                    <div class="step-row reveal">
+                        <div class="step-badge step-badge-3">3</div>
+                        <div>
+                            <h4>构建企业数字员工</h4>
+                            <p>能够独立完成某项工作的 AI Agent，实现深度业务自动化</p>
+                        </div>
+                        <div class="tag green" style="margin-left:auto;white-space:nowrap;flex-shrink:0;">目标愿景</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">AI ROADMAP</div>
+            <div class="slide-num">06 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 07 · 官网性能优化
+             ======================================== -->
+        <section class="slide" id="slide-7">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">研发优化 · 01</div>
+                <div class="slide-h2 reveal">官网性能优化</div>
+
+                <div class="reveal" style="margin-bottom:40px;">
+                    <div style="font-family:var(--font-body);font-size:23px;color:var(--text-secondary);margin-bottom:16px;">优化手段</div>
+                    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+                        <div class="tag">图片格式转换</div>
+                        <div class="tag">JS / CSS 文件压缩</div>
+                        <div class="tag">升级 HTTP 协议</div>
+                        <div class="tag">预加载 &amp; 懒加载</div>
+                    </div>
+                </div>
+
+                <div class="stat-row reveal">
+                    <div class="stat-card">
+                        <div class="stat-lbl">首次加载资源大小</div>
+                        <div class="stat-nums">
+                            <span class="stat-from">21.9M</span>
+                            <span class="stat-arr">→</span>
+                            <span class="stat-to">4.1M</span>
+                        </div>
+                        <div class="stat-delta">↓ 压缩 81%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-lbl">Lighthouse 性能评估得分</div>
+                        <div class="stat-nums">
+                            <span class="stat-from">65</span>
+                            <span class="stat-arr">→</span>
+                            <span class="stat-to">94</span>
+                        </div>
+                        <div class="stat-delta">↑ 提升 45%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">R&amp;D OPT</div>
+            <div class="slide-num">07 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 08 · 安全监测平台部署优化
+             ======================================== -->
+        <section class="slide" id="slide-8">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap" style="padding-bottom:56px;">
+                <div class="section-label reveal">研发优化 · 02</div>
+                <div class="slide-h2 reveal" style="font-size:58px;">天空地一体化安全监测平台<br/>部署优化</div>
+
+                <div style="flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;column-gap:44px;margin-top:8px;">
+                    <!-- Row 1: Column labels -->
+                    <div class="reveal" style="font-family:var(--font-body);font-size:21px;color:var(--text-secondary);padding-bottom:12px;letter-spacing:0.04em;">
+                        现有架构 — 单机部署
+                    </div>
+                    <div class="reveal" style="font-family:var(--font-body);font-size:21px;color:var(--accent-cyan);padding-bottom:12px;letter-spacing:0.04em;">
+                        规划架构 — 云原生部署
+                    </div>
+                    <!-- Row 2: Images -->
+                    <div class="reveal" style="min-height:0;">
+                        <img src="遥感监测服务平台-单机部署架构图.drawio.svg"
+                             alt="遥感监测服务平台单机部署架构图"
+                             style="width:100%;height:100%;object-fit:contain;display:block;border-radius:16px;">
+                    </div>
+                    <div class="reveal" style="min-height:0;">
+                        <img src="天空地一体化安全监测服务平台规划部署架构图.drawio.svg"
+                             alt="天空地一体化安全监测服务平台规划部署架构图"
+                             style="width:100%;height:100%;object-fit:contain;display:block;border-radius:16px;">
+                    </div>
+                    <!-- Row 3: Annotation text (same grid row → tops aligned) -->
+                    <div class="reveal" style="padding-top:20px;">
+                        <div style="font-family:var(--font-body);font-size:19px;font-weight:600;color:var(--accent-orange);margin-bottom:10px;letter-spacing:0.02em;">
+                            所有服务放到同一台服务器上
+                        </div>
+                        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;">
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-orange);margin-top:2px;flex-shrink:0;">▸</span>任意一个服务出现问题都可能影响到其他的服务
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-orange);margin-top:2px;flex-shrink:0;">▸</span>服务器重启、新版本上线、磁盘扩容都会导致服务中断
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-orange);margin-top:2px;flex-shrink:0;">▸</span>随着业务量的增长，服务器升级能力有限，所能承载的服务压力有上限
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-orange);margin-top:2px;flex-shrink:0;">▸</span>数据不够安全，有数据遗失风险
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="reveal" style="padding-top:20px;">
+                        <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px;">
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-green);margin-top:2px;flex-shrink:0;">✓</span><span><strong style="color:var(--accent-green);">访问速度更快</strong>：服务独立部署，减少资源竞争</span>
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-green);margin-top:2px;flex-shrink:0;">✓</span><span><strong style="color:var(--accent-green);">服务更稳定</strong>：单个服务故障不影响整体运行</span>
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-green);margin-top:2px;flex-shrink:0;">✓</span><span><strong style="color:var(--accent-green);">数据更安全</strong>：数据库独立部署，降低数据遗失风险</span>
+                            </li>
+                            <li style="display:flex;align-items:flex-start;gap:10px;font-family:var(--font-body);font-size:18px;color:var(--text-secondary);line-height:1.5;">
+                                <span style="color:var(--accent-green);margin-top:2px;flex-shrink:0;">✓</span><span><strong style="color:var(--accent-green);">无限扩容</strong>：按需横向扩展，突破单机性能瓶颈</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">R&amp;D OPT</div>
+            <div class="slide-num">08 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 09 · 研发流程规划
+             ======================================== -->
+        <section class="slide" id="slide-9">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">研发优化 · 03</div>
+                <div class="slide-h2 reveal">研发工程体系规划</div>
+                <div class="slide-subtitle reveal">从手工操作向自动化、可观测的工程体系演进</div>
+
+                <div class="compare-grid reveal" style="grid-template-columns:1fr 72px 1fr 72px 1fr;">
+                    <div class="compare-col">
+                        <div class="compare-head current">■ 现状</div>
+                        <div class="bullet-list">
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot orange"></div>多维表格做项目管理
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot orange"></div>本地手动编译
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot orange"></div>人工测试验证
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot orange"></div>手动部署发布
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compare-arrow">→</div>
+                    <div class="compare-col target">
+                        <div class="compare-head target">▶ 目标方向</div>
+                        <div class="bullet-list">
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot green"></div>专业项目管理平台
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot green"></div>自动编译（CI Pipeline）
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot green"></div>自动化测试（单元 / 集成）
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot green"></div>自动部署（CD Pipeline）
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot green"></div>代码扫描
+                            </div>
+                        </div>
+                    </div>
+                    <div class="compare-arrow">→</div>
+                    <div class="compare-col" style="border-color:rgba(0,229,160,0.25);">
+                        <div class="compare-head" style="color:var(--accent-green);">▷ 扩展方向</div>
+                        <div class="bullet-list">
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot" style="background:var(--accent-green);"></div>监控告警
+                            </div>
+                            <div class="bullet-item" style="font-size:26px;">
+                                <div class="bullet-dot" style="background:var(--accent-green);"></div>用户行为分析
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">R&amp;D OPT</div>
+            <div class="slide-num">09 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 10 · 遥感地图 3D 模型
+             ======================================== -->
+        <section class="slide" id="slide-10">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:580px;height:580px;background:rgba(255,112,64,0.05);top:-180px;right:-80px;"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">业务创新 · 01</div>
+                <div class="slide-h2 reveal">遥感地图 3D 模型</div>
+                <div class="slide-subtitle reveal">相比 2D 地图，3D 模型能更直观感受地形变化，降低专业门槛</div>
+
+                <div class="two-col" style="flex:1;align-items:stretch;">
+                    <div class="reveal">
+                        <div class="card" style="height:100%;border-left:3px solid var(--accent-orange);">
+                            <div class="tag orange" style="margin-bottom:20px;">2D 地图 — 现状</div>
+                            <div class="bullet-list">
+                                <div class="bullet-item">
+                                    <div class="bullet-dot orange"></div>平面视角，地形信息抽象
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot orange"></div>高差、坡度难以直观呈现
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot orange"></div>需专业知识解读等高线
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot orange"></div>决策效率受限于专业壁垒
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="reveal">
+                        <div class="card active-border" style="height:100%;border-left:3px solid var(--accent-cyan);">
+                            <div class="tag" style="margin-bottom:20px;">3D 模型 ✦ 新方案</div>
+                            <div class="bullet-list">
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>立体视角，地形一目了然
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>高差与坡度实时可视化
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>降低专业门槛，提升决策效率
+                                </div>
+                                <div class="bullet-item">
+                                    <div class="bullet-dot"></div>支持地灾监测场景深度融合
+                                </div>
+                            </div>
+                            <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.06);">
+                                <div style="font-family:var(--font-body);font-size:21px;color:var(--text-secondary);margin-bottom:10px;">原型地址</div>
+                                <div class="url-badge"><div class="url-dot"></div>192.168.2.146:4173</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">INNOVATION</div>
+            <div class="slide-num">10 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 11 · 阶段总结
+             ======================================== -->
+        <section class="slide" id="slide-11">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:640px;height:640px;background:rgba(0,200,255,0.06);bottom:-200px;right:-120px;"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">阶段总结</div>
+                <div class="slide-h2 reveal">工作回顾与展望</div>
+
+                <div class="two-col" style="flex:1;align-items:stretch;margin-top:12px;">
+                    <!-- 已完成工作 -->
+                    <div class="reveal" style="display:flex;flex-direction:column;gap:0;">
+                        <div style="font-family:var(--font-mono);font-size:18px;color:var(--accent-green);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:24px;">✦ 已完成工作</div>
+                        <div style="display:flex;flex-direction:column;gap:18px;flex:1;">
+                            <div style="display:flex;align-items:flex-start;gap:20px;">
+                                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">01</div>
+                                <div>
+                                    <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">两个平台</div>
+                                    <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);">大模型调用平台 &amp; 知识库平台，统一管理 AI 资源与知识</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:flex-start;gap:20px;">
+                                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">02</div>
+                                <div>
+                                    <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">飞书 AI 机器人</div>
+                                    <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);">提供个人密钥查询与企业知识库问答服务</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:flex-start;gap:20px;">
+                                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">03</div>
+                                <div>
+                                    <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">官网首页性能优化</div>
+                                    <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);">加载资源 21.9M → 4.1M，Lighthouse 评分 65 → 94</div>
+                                </div>
+                            </div>
+                            <div style="display:flex;align-items:flex-start;gap:20px;">
+                                <div style="width:40px;height:40px;border-radius:10px;background:rgba(0,229,160,0.12);border:1px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;">04</div>
+                                <div>
+                                    <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--text-primary);margin-bottom:4px;">遥感地图 3D 展示原型</div>
+                                    <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);">立体地形可视化，降低专业门槛，已完成可交互原型</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 后续计划 -->
+                    <div class="reveal" style="display:flex;flex-direction:column;gap:0;">
+                        <div style="font-family:var(--font-mono);font-size:18px;color:var(--accent-cyan);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:24px;">▶ 后续计划</div>
+                        <div style="display:flex;flex-direction:column;gap:18px;flex:1;">
+                            <div style="padding:28px 32px;border-radius:16px;background:rgba(0,200,255,0.04);border:1px solid var(--border-default);">
+                                <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--accent-cyan);margin-bottom:10px;">AI 体系持续推进</div>
+                                <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);line-height:1.6;">
+                                    引导团队使用 AI 工具 → 搭建个人 Agent 提效 → 构建企业数字员工，逐步落地 AI 体系
+                                </div>
+                            </div>
+                            <div style="padding:28px 32px;border-radius:16px;background:rgba(0,200,255,0.04);border:1px solid var(--border-default);">
+                                <div style="font-family:var(--font-body);font-size:24px;font-weight:700;color:var(--accent-cyan);margin-bottom:10px;">研发流程规范化</div>
+                                <div style="font-family:var(--font-body);font-size:19px;color:var(--text-secondary);line-height:1.6;">
+                                    引入专业项目管理平台，建设 CI/CD 自动化流水线，实现监控告警覆盖
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-num">11 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 12 · AI 机器人取名
+             ======================================== -->
+        <section class="slide" id="slide-12">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal">讨论 · 01</div>
+                <div class="slide-h2 reveal">AI 机器人取名</div>
+                <div class="slide-subtitle reveal">
+                    <!-- 不只是代号，是苏科智能的赛博伙伴 -->
+                </div>
+
+                <div style="flex:1;display:flex;flex-direction:column;gap:20px;margin-top:12px;">
+                    <!-- Row 1: 舒克 -->
+                    <div class="reveal" style="display:flex;align-items:center;gap:44px;padding:24px 40px;background:rgba(255,255,255,0.03);border-radius:20px;border:1px solid var(--border-default);">
+                        <img src="images/aibot/舒克.png" alt="舒克" style="width:148px;height:148px;object-fit:contain;border-radius:14px;flex-shrink:0;">
+                        <div>
+                            <div style="font-family:var(--font-body);font-size:56px;font-weight:900;color:var(--text-primary);line-height:1;">舒克</div>
+                            <!-- <div style="font-family:var(--font-mono);font-size:17px;color:var(--accent-orange);letter-spacing:0.14em;margin-top:8px;">SHUKE</div> -->
+                            <div style="font-family:var(--font-body);font-size:20px;color:var(--text-secondary);margin-top:10px;line-height:1.65;">
+                                不是那个开飞机的舒克，是苏科智能家的赛博老鼠
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row 2: kernel -->
+                    <div class="reveal" style="display:flex;align-items:center;gap:44px;padding:24px 40px;background:rgba(0,200,255,0.03);border-radius:20px;border:1px solid var(--border-active);">
+                        <img src="images/aibot/kernel.png" alt="kernel" style="width:148px;height:148px;object-fit:contain;border-radius:14px;flex-shrink:0;">
+                        <div style="flex:1;">
+                            <div style="font-family:var(--font-mono);font-size:56px;font-weight:700;color:var(--accent-cyan);line-height:1;">kernel</div>
+                            <div style="font-family:var(--font-body);font-size:20px;color:var(--text-secondary);margin-top:10px;line-height:1.65;">
+                                源自公司名称 SenseKernel · kernel — 核心、内核、本质 · 知识的基石，智能的内核
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Row 3: kernel 中文名候选 -->
+                    <div class="reveal" style="display:flex;align-items:center;gap:32px;padding:16px 40px;">
+                        <div style="font-family:var(--font-body);font-size:20px;color:var(--text-muted);flex-shrink:0;letter-spacing:0.04em;">kernel 中文名候选</div>
+                        <div style="width:1px;height:32px;background:var(--border-default);flex-shrink:0;"></div>
+                        <div style="display:flex;gap:20px;">
+                            <div style="padding:14px 44px;border-radius:12px;background:rgba(0,200,255,0.07);border:1px solid var(--border-active);font-family:var(--font-body);font-size:38px;font-weight:700;color:var(--text-primary);">柯娜</div>
+                            <div style="padding:14px 44px;border-radius:12px;background:rgba(0,200,255,0.07);border:1px solid var(--border-active);font-family:var(--font-body);font-size:38px;font-weight:700;color:var(--text-primary);">科纳</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">INNOVATION</div>
+            <div class="slide-num">12 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 13 · 建议
+             ======================================== -->
+        <section class="slide" id="slide-13">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="left-bar"></div>
+            <div class="content-wrap">
+                <div class="section-label reveal"> 讨论 · 02</div>
+                <div class="slide-h2 reveal">建议</div>
+                <div class="slide-subtitle reveal">两点建议，仅供参考</div>
+
+                <div class="suggest-list">
+                    <div class="suggest-row reveal">
+                        <div class="suggest-n">01</div>
+                        <div class="suggest-txt">
+                            预计后续公司对 AI token 的使用量会持续加大，建议
+                            <strong style="color:var(--accent-cyan);">加大对大模型费用的投入</strong>，
+                            为 AI 能力深度落地提供充足资源保障。
+                        </div>
+                    </div>
+                    <div class="suggest-row reveal">
+                        <div class="suggest-n">02</div>
+                        <div class="suggest-txt">
+                            建议将云服务从
+                            <strong style="color:var(--accent-orange);">天翼云</strong>
+                            切换至
+                            <strong style="color:var(--accent-cyan);">腾讯云</strong>，
+                            以获得更优的性价比、生态兼容性与运维支持体验。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tag">SUMMARY</div>
+            <div class="slide-num">13 / 14</div>
+        </section>
+
+        <!-- ========================================
+             SLIDE 14 · CLOSING
+             ======================================== -->
+        <section class="slide" id="slide-14">
+            <div class="bg-grid"></div>
+            <div class="bg-radial"></div>
+            <div class="glow" style="width:800px;height:800px;background:rgba(0,150,200,0.07);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+            <div class="left-bar"></div>
+            <div class="closing-wrap">
+                <div class="closing-big reveal">谢谢</div>
+                <div class="closing-sub reveal">
+                    感谢公司在试用期间提供的平台与支持<br/>
+                    期待在 AI 与研发领域持续贡献价值
+                </div>
+                <div class="tag-row reveal">
+                    <div class="tag">AI 基建</div>
+                    <div class="tag orange">研发优化</div>
+                    <div class="tag green">业务创新</div>
+                </div>
+            </div>
+            <div class="slide-num">14 / 14</div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar" style="width:7.69%"></div>
+<!-- Slide Counter -->
+<div class="slide-counter" id="slideCounter">1 / 12</div>
+<!-- Edit Hotzone -->
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="编辑模式 (E)">✏ 编辑</button>
+
+<script>
+    /* === SLIDE PRESENTATION CONTROLLER === */
+    class SlidePresentation {
+        constructor() {
+            this.slides = Array.from(document.querySelectorAll('.slide'));
+            this.total  = this.slides.length;
+            this.cur    = 0;
+            this.stage  = document.getElementById('deckStage');
+            this.bar    = document.getElementById('progressBar');
+            this.ctr    = document.getElementById('slideCounter');
+            this.touchX = 0;
+            this.wheelLock = false;
+
+            this.scaleStage();
+            window.addEventListener('resize', () => this.scaleStage());
+            this.bindKeys();
+            this.bindTouch();
+            this.bindWheel();
+            this.go(0);
+        }
+
+        scaleStage() {
+            const f = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth  - 1920 * f) / 2;
+            const y = (window.innerHeight - 1080 * f) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${f})`;
+        }
+
+        bindKeys() {
+            document.addEventListener('keydown', e => {
+                if (e.target.getAttribute('contenteditable')) return;
+                const { key } = e;
+                if (['ArrowRight','ArrowDown',' ','PageDown'].includes(key)) { e.preventDefault(); this.next(); }
+                if (['ArrowLeft','ArrowUp','PageUp'].includes(key))           { e.preventDefault(); this.prev(); }
+                if (key === 'Home') this.go(0);
+                if (key === 'End')  this.go(this.total - 1);
+            });
+        }
+
+        bindTouch() {
+            document.addEventListener('touchstart', e => { this.touchX = e.touches[0].clientX; }, { passive: true });
+            document.addEventListener('touchend',   e => {
+                const dx = e.changedTouches[0].clientX - this.touchX;
+                if (Math.abs(dx) > 52) dx < 0 ? this.next() : this.prev();
+            }, { passive: true });
+        }
+
+        bindWheel() {
+            document.addEventListener('wheel', e => {
+                if (this.wheelLock) return;
+                this.wheelLock = true;
+                e.deltaY > 0 ? this.next() : this.prev();
+                setTimeout(() => { this.wheelLock = false; }, 800);
+            }, { passive: true });
+        }
+
+        next() { this.go(this.cur + 1); }
+        prev() { this.go(this.cur - 1); }
+
+        go(idx) {
+            this.cur = Math.max(0, Math.min(idx, this.total - 1));
+            this.slides.forEach((s, i) => {
+                const active = i === this.cur;
+                s.classList.toggle('active', active);
+                if (active) {
+                    /* rAF ensures opacity/transform transitions fire */
+                    requestAnimationFrame(() => s.classList.add('visible'));
+                } else {
+                    s.classList.remove('visible');
+                }
+            });
+            this.bar.style.width = ((this.cur + 1) / this.total * 100) + '%';
+            this.ctr.textContent = `${this.cur + 1} / ${this.total}`;
+        }
+    }
+
+    /* === INLINE EDITOR === */
+    class InlineEditor {
+        constructor() {
+            this.isActive  = false;
+            this.editables = [];
+        }
+
+        toggle() {
+            this.isActive = !this.isActive;
+            const btn = document.getElementById('editToggle');
+            btn.textContent = this.isActive ? '💾 Ctrl+S 保存' : '✏ 编辑';
+            btn.classList.toggle('active', this.isActive);
+
+            const sel = '.slide h1,.slide h2,.slide h3,.slide h4,.slide p,.slide .bullet-item,.slide .stat-to,.slide .stat-from,.slide .robot-name,.slide .robot-desc,.slide .suggest-txt,.slide .slide-subtitle,.slide .meta-val,.slide .closing-sub,.slide .closing-big';
+            if (this.isActive) {
+                document.querySelectorAll(sel).forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    this.editables.push(el);
+                });
+            } else {
+                this.editables.forEach(el => el.removeAttribute('contenteditable'));
+                this.editables = [];
+                this.save();
+            }
+        }
+
+        save() {
+            try { localStorage.setItem('zhijizhibao-deck', document.getElementById('deckStage').innerHTML); } catch(e) {}
+        }
+    }
+
+    const editor = new InlineEditor();
+    const deck   = new SlidePresentation();
+
+    /* Edit hotzone with 400ms grace period */
+    const hotzone   = document.getElementById('editHotzone');
+    const editBtn   = document.getElementById('editToggle');
+    let hideTimer   = null;
+
+    const showEdit = () => { clearTimeout(hideTimer); editBtn.classList.add('show'); };
+    const hideEdit = () => { hideTimer = setTimeout(() => { if (!editor.isActive) editBtn.classList.remove('show'); }, 400); };
+
+    hotzone.addEventListener('mouseenter', showEdit);
+    hotzone.addEventListener('mouseleave', hideEdit);
+    hotzone.addEventListener('click',      () => editor.toggle());
+    editBtn.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+    editBtn.addEventListener('mouseleave', hideEdit);
+    editBtn.addEventListener('click',      () => editor.toggle());
+
+    document.addEventListener('keydown', e => {
+        if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) editor.toggle();
+        if (e.ctrlKey && e.key === 's') { e.preventDefault(); editor.save(); }
+    });
+
+    /* === MODEL PAGE LIGHTBOX === */
+    const mpImages = [
+        'images/modelPage/AI 数据看板.png',
+        'images/modelPage/令牌管理.png',
+        'images/modelPage/获取模型密钥.png'
+    ];
+    let mpIdx = 0;
+
+    function mpOpen(idx) {
+        mpIdx = idx ?? 0;
+        mpRender();
+        document.getElementById('mp-lightbox').style.display = 'flex';
+    }
+
+    function mpClose() {
+        document.getElementById('mp-lightbox').style.display = 'none';
+    }
+
+    function mpStep(dir) {
+        mpIdx = (mpIdx + dir + mpImages.length) % mpImages.length;
+        mpRender();
+    }
+
+    function mpRender() {
+        document.getElementById('mp-img').src = mpImages[mpIdx];
+        [0, 1, 2].forEach(i => {
+            document.getElementById('mp-dot-' + i).style.background =
+                mpIdx === i ? '#00C8FF' : 'rgba(255,255,255,0.22)';
+        });
+    }
+
+    /* 灯箱打开时拦截键盘，关闭后交还给幻灯片导航 */
+    document.addEventListener('keydown', e => {
+        const lb = document.getElementById('mp-lightbox');
+        if (!lb || lb.style.display !== 'flex') return;
+        if (e.key === 'Escape')      { e.stopImmediatePropagation(); mpClose(); }
+        if (e.key === 'ArrowRight')  { e.stopImmediatePropagation(); mpStep(1); }
+        if (e.key === 'ArrowLeft')   { e.stopImmediatePropagation(); mpStep(-1); }
+    }, true); /* capture phase：在幻灯片 keydown 之前执行 */
+</script>
+</body>
+</html>
