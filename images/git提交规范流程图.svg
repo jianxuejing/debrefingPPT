@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Git 提交与自动部署流程规范</title>
+  <desc id="desc">master、develop 和 develop/xxx功能三条分支的开发、测试、打标签、自动编译与自动部署流程。</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#0F172A" flood-opacity="0.15"/>
+    </filter>
+    <marker id="arrow-master" markerWidth="24" markerHeight="24" refX="22" refY="12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L24,12 L0,24 Z" fill="#7C3AED"/>
+    </marker>
+    <marker id="arrow-develop" markerWidth="24" markerHeight="24" refX="22" refY="12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L24,12 L0,24 Z" fill="#059669"/>
+    </marker>
+    <marker id="arrow-feature" markerWidth="24" markerHeight="24" refX="22" refY="12" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L24,12 L0,24 Z" fill="#2563EB"/>
+    </marker>
+    <style>
+      .title { font: 700 42px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0F172A; }
+      .subtitle { font: 400 20px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #64748B; }
+      .lane-label { font: 700 23px ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace; }
+      .node-label { font: 600 17px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0F172A; text-anchor: middle; }
+      .node-note { font: 400 14px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #64748B; text-anchor: middle; }
+      .step { font: 700 15px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; fill: #FFFFFF; text-anchor: middle; dominant-baseline: middle; }
+      .flow-label { font: 600 15px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #475569; text-anchor: middle; }
+      .legend { font: 500 16px -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="900" rx="28" fill="url(#background)"/>
+  <text x="80" y="78" class="title">Git 提交与自动部署流程规范</text>
+  <text x="82" y="114" class="subtitle">功能代码先进入 develop 测试，验证通过后合并 master，并触发标签发布流水线</text>
+
+  <!-- 分支名称：master、develop、功能分支 -->
+  <rect x="70" y="188" width="220" height="54" rx="14" fill="#F3E8FF"/>
+  <text x="180" y="223" class="lane-label" fill="#7C3AED" text-anchor="middle">master</text>
+
+  <rect x="70" y="388" width="220" height="54" rx="14" fill="#D1FAE5"/>
+  <text x="180" y="423" class="lane-label" fill="#059669" text-anchor="middle">develop</text>
+
+  <rect x="70" y="588" width="220" height="54" rx="14" fill="#DBEAFE"/>
+  <text x="180" y="623" class="lane-label" fill="#2563EB" text-anchor="middle">feature/xxx功能</text>
+
+  <!-- 三条分支直线 -->
+  <path d="M320 215 H1580" fill="none" stroke="#7C3AED" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-master)"/>
+  <path d="M320 415 H1580" fill="none" stroke="#059669" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-develop)"/>
+  <path d="M320 615 H1580" fill="none" stroke="#2563EB" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow-feature)"/>
+
+  <!-- master 节点 -->
+  <circle cx="370" cy="215" r="31" fill="#FFFFFF" stroke="#7C3AED" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="370" cy="215" r="18" fill="#7C3AED"/>
+  <text x="370" y="216" class="step">1</text>
+  <text x="370" y="275" class="node-label">稳定基线</text>
+  <text x="370" y="299" class="node-note">新需求起点</text>
+
+  <circle cx="1190" cy="215" r="31" fill="#FFFFFF" stroke="#7C3AED" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="1190" cy="215" r="18" fill="#7C3AED"/>
+  <text x="1190" y="216" class="step">7</text>
+  <text x="1190" y="166" class="node-label">功能分支合并至 master</text>
+
+  <circle cx="1300" cy="215" r="31" fill="#FFFFFF" stroke="#7C3AED" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="1300" cy="215" r="18" fill="#7C3AED"/>
+  <text x="1300" y="216" class="step">8</text>
+  <text x="1300" y="275" class="node-label">打标签</text>
+  <text x="1300" y="299" class="node-note">发布版本 Tag</text>
+
+  <circle cx="1410" cy="215" r="31" fill="#FFFFFF" stroke="#7C3AED" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="1410" cy="215" r="18" fill="#7C3AED"/>
+  <text x="1410" y="216" class="step">9</text>
+  <text x="1410" y="275" class="node-label">自动编译</text>
+  <text x="1410" y="299" class="node-note">CI 流水线</text>
+
+  <circle cx="1510" cy="215" r="34" fill="#FFFFFF" stroke="#7C3AED" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="1510" cy="215" r="20" fill="#7C3AED"/>
+  <text x="1510" y="216" class="step">10</text>
+  <text x="1510" y="275" class="node-label">自动部署</text>
+  <text x="1510" y="299" class="node-note">发布目标环境</text>
+
+  <!-- develop 节点 -->
+  <circle cx="720" cy="415" r="31" fill="#FFFFFF" stroke="#059669" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="720" cy="415" r="18" fill="#059669"/>
+  <text x="720" y="416" class="step">4</text>
+  <text x="720" y="366" class="node-label">合并至 develop</text>
+
+  <circle cx="900" cy="415" r="31" fill="#FFFFFF" stroke="#059669" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="900" cy="415" r="18" fill="#059669"/>
+  <text x="900" y="416" class="step">5</text>
+  <text x="900" y="475" class="node-label">部署测试环境</text>
+
+  <circle cx="1080" cy="415" r="31" fill="#FFFFFF" stroke="#059669" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="1080" cy="415" r="18" fill="#059669"/>
+  <text x="1080" y="416" class="step">6</text>
+  <text x="1080" y="475" class="node-label">测试通过</text>
+
+  <!-- 功能分支节点 -->
+  <circle cx="500" cy="615" r="31" fill="#FFFFFF" stroke="#2563EB" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="500" cy="615" r="18" fill="#2563EB"/>
+  <text x="500" y="616" class="step">2</text>
+  <text x="500" y="675" class="node-label">创建功能分支</text>
+  <text x="500" y="699" class="node-note">从 master 拉出</text>
+
+  <circle cx="650" cy="615" r="31" fill="#FFFFFF" stroke="#2563EB" stroke-width="7" filter="url(#shadow)"/>
+  <circle cx="650" cy="615" r="18" fill="#2563EB"/>
+  <text x="650" y="616" class="step">3</text>
+  <text x="650" y="675" class="node-label">开发完成</text>
+  <text x="650" y="699" class="node-note">提交功能代码</text>
+
+  <!-- 跨分支流向 -->
+  <path d="M390 240 C410 330 445 515 486 585" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-feature)"/>
+  <text x="462" y="360" class="flow-label">从 master 创建功能分支</text>
+
+  <path d="M665 585 C676 535 690 485 710 445" fill="none" stroke="#059669" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-develop)"/>
+  <text x="740" y="526" class="flow-label">功能代码提交 develop</text>
+
+  <path d="M1100 615 C1115 480 1140 330 1180 246" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow-master)"/>
+  <text x="1215" y="350" class="flow-label">测试通过后，由功能分支合并至 master</text>
+
+  <!-- 发布阶段强调 -->
+  <rect x="1260" y="145" width="310" height="26" rx="13" fill="#EDE9FE"/>
+  <text x="1415" y="163" class="flow-label" fill="#6D28D9">Tag 触发自动化发布流水线</text>
+
+  <!-- 图例 -->
+  <rect x="70" y="770" width="1460" height="82" rx="18" fill="#FFFFFF" fill-opacity="0.86" stroke="#CBD5E1"/>
+  <text x="105" y="820" class="legend">图例</text>
+  <line x1="180" y1="812" x2="250" y2="812" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+  <text x="270" y="818" class="legend">分支</text>
+  <circle cx="390" cy="812" r="17" fill="#FFFFFF" stroke="#2563EB" stroke-width="5"/>
+  <text x="425" y="818" class="legend">状态节点</text>
+  <line x1="560" y1="812" x2="650" y2="812" stroke="#2563EB" stroke-width="5" marker-end="url(#arrow-feature)"/>
+  <text x="675" y="818" class="legend">代码流向</text>
+  <text x="850" y="818" class="legend">分支色：</text>
+  <circle cx="945" cy="812" r="8" fill="#7C3AED"/>
+  <text x="963" y="818" class="legend">master</text>
+  <circle cx="1075" cy="812" r="8" fill="#059669"/>
+  <text x="1093" y="818" class="legend">develop</text>
+  <circle cx="1235" cy="812" r="8" fill="#2563EB"/>
+  <text x="1253" y="818" class="legend">功能分支</text>
+</svg>

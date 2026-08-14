@@ -1,0 +1,175 @@
+<mxfile host="Electron" agent="Codex">
+  <diagram id="sky-ground-space-security-monitoring-planned-deployment" name="规划部署架构图">
+    <mxGraphModel dx="1997" dy="1210" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;fontColor=#1F2937;" value="天空地一体化安全监测服务平台规划部署方案" vertex="1">
+          <mxGeometry height="46" width="930" x="335" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-10" edge="1" parent="1" source="access-group" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitDx=0;exitDy=0;fillColor=#0050ef;strokeColor=#94A3B8;" target="4_JLE6vqLHPgdEyq7TaX-16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="160" />
+              <mxPoint x="955" y="160" />
+            </Array>
+            <mxPoint x="890" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="access-group" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=14;fontStyle=1;fontColor=#334155;" value="Wbe 访问入口" vertex="1">
+          <mxGeometry height="340" width="340" x="50" y="238.5" as="geometry">
+            <mxRectangle height="90" width="40" x="50" y="210" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="user-home" parent="access-group" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#1E3A8A;" value="官网访问&#xa;https://www.sensekernel.com" vertex="1">
+          <mxGeometry height="70" width="235" x="70" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="user-rs" parent="access-group" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#1E3A8A;" value="订阅平台访问&lt;br&gt;https://monitor.sensekernel.com" vertex="1">
+          <mxGeometry height="70" width="235" x="70" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="user-manage" parent="access-group" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#1E3A8A;" value="管理平台访问&#xa;https://manage.sensekernel.com" vertex="1">
+          <mxGeometry height="70" width="235" x="70" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud-boundary" parent="1" style="swimlane;html=1;rounded=0;startSize=42;fillColor=#FFFFFF;strokeColor=#475569;fontSize=16;fontStyle=1;fontColor=#14532D;labelBackgroundColor=none;" value="天翼云" vertex="1">
+          <mxGeometry height="565" width="930" x="440" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-22" edge="1" parent="cloud-boundary" source="4_JLE6vqLHPgdEyq7TaX-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#EA580C;" target="4_JLE6vqLHPgdEyq7TaX-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-16" parent="cloud-boundary" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#7C2D12;" value="&lt;b&gt;负载均衡服务&lt;/b&gt;&lt;div&gt;流量分发&lt;/div&gt;" vertex="1">
+          <mxGeometry height="204" width="110" x="460" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-18" parent="cloud-boundary" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#7C2D12;" value="&lt;b&gt;云数据库 PostgreSQL&lt;/b&gt;&lt;br&gt;&amp;nbsp;用户 / 订单 / 业务数据" vertex="1">
+          <mxGeometry height="61" width="440" x="460" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-19" parent="cloud-boundary" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#7C2D12;dashed=1;" value="&lt;b&gt;云 Redis&lt;/b&gt;&lt;br&gt;登录Session" vertex="1">
+          <mxGeometry height="61" width="210" x="460" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-20" parent="cloud-boundary" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#7C2D12;dashed=1;" value="&lt;b&gt;云 RabbitMQ&lt;/b&gt;&lt;br&gt;消息通知" vertex="1">
+          <mxGeometry height="61" width="210" x="690" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-3" parent="cloud-boundary" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;fontColor=#14532D;" value="云主机" vertex="1">
+          <mxGeometry height="105" width="440" x="460" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-4" parent="4_JLE6vqLHPgdEyq7TaX-3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#BBF7D0;strokeColor=#15803D;fontSize=13;fontColor=#14532D;" value="&lt;font style=&quot;color: rgb(20, 83, 45);&quot;&gt;&lt;span style=&quot;color: rgb(124, 45, 18);&quot;&gt;&lt;b&gt;GeoServer&lt;/b&gt;&lt;/span&gt;&lt;br style=&quot;color: rgb(124, 45, 18);&quot;&gt;&lt;span style=&quot;color: rgb(124, 45, 18);&quot;&gt;GIS 数据发布&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="62" width="360" x="60" y="23.5" as="geometry" />
+        </mxCell>
+        <mxCell id="compute-group" parent="cloud-boundary" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;fontColor=#14532D;" value="云主机" vertex="1">
+          <mxGeometry height="95" width="260" x="640" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="backend-service" parent="compute-group" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#BBF7D0;strokeColor=#15803D;fontSize=13;fontColor=#14532D;" value="&lt;b&gt;后台服务&lt;/b&gt;&lt;br&gt;API / 认证鉴权 / 业务处理" vertex="1">
+          <mxGeometry height="62" width="175" x="60" y="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-21" edge="1" parent="cloud-boundary" source="4_JLE6vqLHPgdEyq7TaX-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;strokeColor=#EA580C;" target="compute-group">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-17" parent="cloud-boundary" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#FFEDD5;strokeColor=#EA580C;fontSize=13;fontColor=#7C2D12;" value="&lt;b&gt;CDN&lt;/b&gt;&lt;br&gt;&amp;nbsp;资源加速" vertex="1">
+          <mxGeometry height="475" width="90" x="30" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-29" parent="cloud-boundary" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;fontColor=#14532D;" value="云主机" vertex="1">
+          <mxGeometry height="95" width="260" x="640" y="175" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-30" parent="4_JLE6vqLHPgdEyq7TaX-29" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#BBF7D0;strokeColor=#15803D;fontSize=13;fontColor=#14532D;" value="&lt;b&gt;后台服务&lt;/b&gt;&lt;br&gt;API / 认证鉴权 / 业务处理" vertex="1">
+          <mxGeometry height="62" width="175" x="60" y="13" as="geometry" />
+        </mxCell>
+        <mxCell id="object-storage-group" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#EEF2FF;strokeColor=#4F46E5;fontSize=14;fontStyle=1;fontColor=#312E81;" value="对象存储服务" vertex="1">
+          <mxGeometry height="475" width="280" x="590" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="bucket-home" parent="object-storage-group" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0E7FF;strokeColor=#4F46E5;fontSize=13;fontColor=#312E81;" value="官网首页 Bucket&#xa;静态页面资源" vertex="1">
+          <mxGeometry height="82" width="165" x="75" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="bucket-rs" parent="object-storage-group" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0E7FF;strokeColor=#4F46E5;fontSize=13;fontColor=#312E81;" value="订阅平台 Bucket&#xa;前端静态资源" vertex="1">
+          <mxGeometry height="82" width="165" x="75" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="bucket-manage" parent="object-storage-group" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0E7FF;strokeColor=#4F46E5;fontSize=13;fontColor=#312E81;" value="管理平台 Bucket&#xa;前端静态资源" vertex="1">
+          <mxGeometry height="82" width="165" x="75" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="bucket-business-files" parent="object-storage-group" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#C7D2FE;strokeColor=#4338CA;fontSize=13;fontStyle=1;fontColor=#312E81;" value="业务文件 Bucket&lt;br&gt;&lt;span style=&quot;font-weight: normal;&quot;&gt;监测报告 / 附件 / tif文件&lt;/span&gt;" vertex="1">
+          <mxGeometry height="88" width="165" x="75" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="ops-note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=13;fontColor=#334155;align=left;spacingLeft=12;" value="&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;费用：&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;云主机(2核/4G) 1700/年 * 2 台；负载均衡 2000/年；对象存储 1T 600/年；CDN流量 200/年； PostgreSQL 1500/年；&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;Redis 1000/年；RabbitMQ 9000/年；&amp;nbsp;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="930" x="440" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-25" edge="1" parent="1" source="access-group" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#94A3B8;" target="4_JLE6vqLHPgdEyq7TaX-17">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-26" edge="1" parent="1" source="4_JLE6vqLHPgdEyq7TaX-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#EA580C;" target="object-storage-group">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="590" y="409" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4_JLE6vqLHPgdEyq7TaX-31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=13;fontColor=#334155;align=left;spacingLeft=12;" value="&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;&lt;b&gt;优势：&lt;/b&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;1. 访问速度更快；&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;2. 服务更稳定；&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;3. 数据更安全；&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 15px;&quot;&gt;4. 无限扩容&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="340" x="50" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-1" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#EEF2FF;strokeColor=#4F46E5;fontSize=14;fontStyle=1;fontColor=#312E81;" value="对象存储服务" vertex="1">
+          <mxGeometry height="250" width="280" x="630" y="1130" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-3" parent="9vkfCNAeo-dcBiKy2pcB-1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0E7FF;strokeColor=#4F46E5;fontSize=13;fontColor=#312E81;" value="订阅平台 Bucket&#xa;前端静态资源" vertex="1">
+          <mxGeometry height="82" width="165" x="70" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-4" parent="9vkfCNAeo-dcBiKy2pcB-1" style="shape=cylinder3d;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#E0E7FF;strokeColor=#4F46E5;fontSize=13;fontColor=#312E81;" value="管理平台 Bucket&#xa;前端静态资源" vertex="1">
+          <mxGeometry height="82" width="165" x="70" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-6" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;fontColor=#14532D;" value="云主机" vertex="1">
+          <mxGeometry height="95" width="260" x="990" y="1285" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-7" parent="9vkfCNAeo-dcBiKy2pcB-6" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#BBF7D0;strokeColor=#15803D;fontSize=13;fontColor=#14532D;" value="&lt;b&gt;后台服务&lt;/b&gt;&lt;br&gt;API / 认证鉴权 / 业务处理" vertex="1">
+          <mxGeometry height="62" width="175" x="60" y="16.5" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-10" edge="1" parent="1" source="9vkfCNAeo-dcBiKy2pcB-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#16A34A;" target="9vkfCNAeo-dcBiKy2pcB-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-8" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F0FDF4;strokeColor=#16A34A;fontSize=14;fontStyle=1;fontColor=#14532D;" value="云主机" vertex="1">
+          <mxGeometry height="118" width="260" x="990" y="1142" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-9" parent="9vkfCNAeo-dcBiKy2pcB-8" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#BBF7D0;strokeColor=#15803D;fontSize=13;fontColor=#14532D;" value="&lt;b&gt;第三方服务&lt;/b&gt;&lt;br&gt;GeoServer / PostgreSQL/ Redis/RabbitMQ" vertex="1">
+          <mxGeometry height="62" width="175" x="60" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-14" parent="9vkfCNAeo-dcBiKy2pcB-8" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&lt;span style=&quot;color: rgb(31, 41, 55); font-size: 16px; white-space: nowrap;&quot;&gt;113.240.112.67&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="120" x="140" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-12" edge="1" parent="1" source="9vkfCNAeo-dcBiKy2pcB-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#4F46E5;" target="9vkfCNAeo-dcBiKy2pcB-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-13" edge="1" parent="1" source="9vkfCNAeo-dcBiKy2pcB-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#4F46E5;" target="9vkfCNAeo-dcBiKy2pcB-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="890" y="1311" />
+              <mxPoint x="890" y="1200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-15" parent="1" style="swimlane;html=1;rounded=0;startSize=34;horizontal=0;fillColor=#F8FAFC;strokeColor=#94A3B8;fontSize=14;fontStyle=1;fontColor=#334155;" value="Wbe 访问入口" vertex="1">
+          <mxGeometry height="240" width="340" x="230" y="1130" as="geometry">
+            <mxRectangle height="90" width="40" x="50" y="210" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-17" parent="9vkfCNAeo-dcBiKy2pcB-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#1E3A8A;" value="订阅平台访问&lt;br&gt;https://monitor.sensekernel.com" vertex="1">
+          <mxGeometry height="70" width="235" x="70" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-18" parent="9vkfCNAeo-dcBiKy2pcB-15" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=13;fontColor=#1E3A8A;" value="管理平台访问&#xa;https://manage.sensekernel.com" vertex="1">
+          <mxGeometry height="70" width="235" x="70" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-19" edge="1" parent="1" source="9vkfCNAeo-dcBiKy2pcB-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#2563EB;" target="9vkfCNAeo-dcBiKy2pcB-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-20" edge="1" parent="1" source="9vkfCNAeo-dcBiKy2pcB-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#2563EB;" target="9vkfCNAeo-dcBiKy2pcB-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-21" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;fontColor=#1F2937;" value="已完成部署方案" vertex="1">
+          <mxGeometry height="46" width="930" x="310" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-22" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;fontColor=#1F2937;" value="开发部署流程" vertex="1">
+          <mxGeometry height="46" width="930" x="305" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="9vkfCNAeo-dcBiKy2pcB-28" parent="1" style="shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;editableCssRules=.*;image=data:image/svg+xml,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjkwMCIgdmlld0JveD0iMCAwIDE2MDAgOTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+JiN4YTsgIDx0aXRsZT5HaXQg5o+Q5Lqk5LiO6Ieq5Yqo6YOo572y5rWB56iL6KeE6IyDPC90aXRsZT4mI3hhOyAgPGRlc2MgaWQ9ImRlc2MiPm1hc3RlcuOAgWRldmVsb3Ag5ZKMIGRldmVsb3AveHh45Yqf6IO95LiJ5p2h5YiG5pSv55qE5byA5Y+R44CB5rWL6K+V44CB5omT5qCH562+44CB6Ieq5Yqo57yW6K+R5LiO6Ieq5Yqo6YOo572y5rWB56iL44CCPC9kZXNjPiYjeGE7JiN4YTsgIDxkZWZzPiYjeGE7ICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmFja2dyb3VuZCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPiYjeGE7ICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRjhGQUZDIi8+JiN4YTsgICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNFRUYyRkYiLz4mI3hhOyAgICA8L2xpbmVhckdyYWRpZW50PiYjeGE7ICAgIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+JiN4YTsgICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iNSIgc3RkRGV2aWF0aW9uPSI3IiBmbG9vZC1jb2xvcj0iIzBGMTcyQSIgZmxvb2Qtb3BhY2l0eT0iMC4xNSIvPiYjeGE7ICAgIDwvZmlsdGVyPiYjeGE7ICAgIDxtYXJrZXIgaWQ9ImFycm93LW1hc3RlciIgbWFya2VyV2lkdGg9IjI0IiBtYXJrZXJIZWlnaHQ9IjI0IiByZWZYPSIyMiIgcmVmWT0iMTIiIG9yaWVudD0iYXV0byIgbWFya2VyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4mI3hhOyAgICAgIDxwYXRoIGQ9Ik0wLDAgTDI0LDEyIEwwLDI0IFoiIGZpbGw9IiM3QzNBRUQiLz4mI3hhOyAgICA8L21hcmtlcj4mI3hhOyAgICA8bWFya2VyIGlkPSJhcnJvdy1kZXZlbG9wIiBtYXJrZXJXaWR0aD0iMjQiIG1hcmtlckhlaWdodD0iMjQiIHJlZlg9IjIyIiByZWZZPSIxMiIgb3JpZW50PSJhdXRvIiBtYXJrZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPiYjeGE7ICAgICAgPHBhdGggZD0iTTAsMCBMMjQsMTIgTDAsMjQgWiIgZmlsbD0iIzA1OTY2OSIvPiYjeGE7ICAgIDwvbWFya2VyPiYjeGE7ICAgIDxtYXJrZXIgaWQ9ImFycm93LWZlYXR1cmUiIG1hcmtlcldpZHRoPSIyNCIgbWFya2VySGVpZ2h0PSIyNCIgcmVmWD0iMjIiIHJlZlk9IjEyIiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+JiN4YTsgICAgICA8cGF0aCBkPSJNMCwwIEwyNCwxMiBMMCwyNCBaIiBmaWxsPSIjMjU2M0VCIi8+JiN4YTsgICAgPC9tYXJrZXI+JiN4YTsgICAgPHN0eWxlPiYjeGE7ICAgICAgLnRpdGxlIHsgZm9udDogNzAwIDQycHggLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAiUGluZ0ZhbmcgU0MiLCAiTWljcm9zb2Z0IFlhSGVpIiwgc2Fucy1zZXJpZjsgZmlsbDogIzBGMTcyQTsgfSYjeGE7ICAgICAgLnN1YnRpdGxlIHsgZm9udDogNDAwIDIwcHggLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAiUGluZ0ZhbmcgU0MiLCAiTWljcm9zb2Z0IFlhSGVpIiwgc2Fucy1zZXJpZjsgZmlsbDogIzY0NzQ4QjsgfSYjeGE7ICAgICAgLmxhbmUtbGFiZWwgeyBmb250OiA3MDAgMjNweCB1aS1tb25vc3BhY2UsIFNGTW9uby1SZWd1bGFyLCBNZW5sbywgQ29uc29sYXMsICJQaW5nRmFuZyBTQyIsIG1vbm9zcGFjZTsgfSYjeGE7ICAgICAgLm5vZGUtbGFiZWwgeyBmb250OiA2MDAgMTdweCAtYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICJQaW5nRmFuZyBTQyIsICJNaWNyb3NvZnQgWWFIZWkiLCBzYW5zLXNlcmlmOyBmaWxsOiAjMEYxNzJBOyB0ZXh0LWFuY2hvcjogbWlkZGxlOyB9JiN4YTsgICAgICAubm9kZS1ub3RlIHsgZm9udDogNDAwIDE0cHggLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAiUGluZ0ZhbmcgU0MiLCAiTWljcm9zb2Z0IFlhSGVpIiwgc2Fucy1zZXJpZjsgZmlsbDogIzY0NzQ4QjsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfSYjeGE7ICAgICAgLnN0ZXAgeyBmb250OiA3MDAgMTVweCAtYXBwbGUtc3lzdGVtLCBCbGlua01hY1N5c3RlbUZvbnQsICJQaW5nRmFuZyBTQyIsIHNhbnMtc2VyaWY7IGZpbGw6ICNGRkZGRkY7IHRleHQtYW5jaG9yOiBtaWRkbGU7IGRvbWluYW50LWJhc2VsaW5lOiBtaWRkbGU7IH0mI3hhOyAgICAgIC5mbG93LWxhYmVsIHsgZm9udDogNjAwIDE1cHggLWFwcGxlLXN5c3RlbSwgQmxpbmtNYWNTeXN0ZW1Gb250LCAiUGluZ0ZhbmcgU0MiLCAiTWljcm9zb2Z0IFlhSGVpIiwgc2Fucy1zZXJpZjsgZmlsbDogIzQ3NTU2OTsgdGV4dC1hbmNob3I6IG1pZGRsZTsgfSYjeGE7ICAgICAgLmxlZ2VuZCB7IGZvbnQ6IDUwMCAxNnB4IC1hcHBsZS1zeXN0ZW0sIEJsaW5rTWFjU3lzdGVtRm9udCwgIlBpbmdGYW5nIFNDIiwgIk1pY3Jvc29mdCBZYUhlaSIsIHNhbnMtc2VyaWY7IGZpbGw6ICM0NzU1Njk7IH0mI3hhOyAgICA8L3N0eWxlPiYjeGE7ICA8L2RlZnM+JiN4YTsmI3hhOyAgPHJlY3Qgd2lkdGg9IjE2MDAiIGhlaWdodD0iOTAwIiByeD0iMjgiIGZpbGw9InVybCgjYmFja2dyb3VuZCkiLz4mI3hhOyAgPHRleHQgeD0iODAiIHk9Ijc4IiBjbGFzcz0idGl0bGUiPkdpdCDmj5DkuqTkuI7oh6rliqjpg6jnvbLmtYHnqIvop4TojIM8L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjgyIiB5PSIxMTQiIGNsYXNzPSJzdWJ0aXRsZSI+5Yqf6IO95Luj56CB5YWI6L+b5YWlIGRldmVsb3Ag5rWL6K+V77yM6aqM6K+B6YCa6L+H5ZCO5ZCI5bm2IG1hc3Rlcu+8jOW5tuinpuWPkeagh+etvuWPkeW4g+a1geawtOe6vzwvdGV4dD4mI3hhOyYjeGE7ICAmI3hhOyAgPHJlY3QgeD0iNzAiIHk9IjE4OCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI1NCIgcng9IjE0IiBmaWxsPSIjRjNFOEZGIi8+JiN4YTsgIDx0ZXh0IHg9IjE4MCIgeT0iMjIzIiBjbGFzcz0ibGFuZS1sYWJlbCIgZmlsbD0iIzdDM0FFRCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+bWFzdGVyPC90ZXh0PiYjeGE7JiN4YTsgIDxyZWN0IHg9IjcwIiB5PSIzODgiIHdpZHRoPSIyMjAiIGhlaWdodD0iNTQiIHJ4PSIxNCIgZmlsbD0iI0QxRkFFNSIvPiYjeGE7ICA8dGV4dCB4PSIxODAiIHk9IjQyMyIgY2xhc3M9ImxhbmUtbGFiZWwiIGZpbGw9IiMwNTk2NjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiPmRldmVsb3A8L3RleHQ+JiN4YTsmI3hhOyAgPHJlY3QgeD0iNzAiIHk9IjU4OCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSI1NCIgcng9IjE0IiBmaWxsPSIjREJFQUZFIi8+JiN4YTsgIDx0ZXh0IHg9IjE4MCIgeT0iNjIzIiBjbGFzcz0ibGFuZS1sYWJlbCIgZmlsbD0iIzI1NjNFQiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ZmVhdHVyZS94eHjlip/og708L3RleHQ+JiN4YTsmI3hhOyAgJiN4YTsgIDxwYXRoIGQ9Ik0zMjAgMjE1IEgxNTgwIiBmaWxsPSJub25lIiBzdHJva2U9IiM3QzNBRUQiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93LW1hc3RlcikiLz4mI3hhOyAgPHBhdGggZD0iTTMyMCA0MTUgSDE1ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctZGV2ZWxvcCkiLz4mI3hhOyAgPHBhdGggZD0iTTMyMCA2MTUgSDE1ODAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNFQiIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctZmVhdHVyZSkiLz4mI3hhOyYjeGE7ICAmI3hhOyAgPGNpcmNsZSBjeD0iMzcwIiBjeT0iMjE1IiByPSIzMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjciIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+JiN4YTsgIDxjaXJjbGUgY3g9IjM3MCIgY3k9IjIxNSIgcj0iMTgiIGZpbGw9IiM3QzNBRUQiLz4mI3hhOyAgPHRleHQgeD0iMzcwIiB5PSIyMTYiIGNsYXNzPSJzdGVwIj4xPC90ZXh0PiYjeGE7ICA8dGV4dCB4PSIzNzAiIHk9IjI3NSIgY2xhc3M9Im5vZGUtbGFiZWwiPueos+WumuWfuue6vzwvdGV4dD4mI3hhOyAgPHRleHQgeD0iMzcwIiB5PSIyOTkiIGNsYXNzPSJub2RlLW5vdGUiPuaWsOmcgOaxgui1t+eCuTwvdGV4dD4mI3hhOyYjeGE7ICA8Y2lyY2xlIGN4PSIxMTkwIiBjeT0iMjE1IiByPSIzMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjciIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+JiN4YTsgIDxjaXJjbGUgY3g9IjExOTAiIGN5PSIyMTUiIHI9IjE4IiBmaWxsPSIjN0MzQUVEIi8+JiN4YTsgIDx0ZXh0IHg9IjExOTAiIHk9IjIxNiIgY2xhc3M9InN0ZXAiPjc8L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjExOTAiIHk9IjE2NiIgY2xhc3M9Im5vZGUtbGFiZWwiPuWKn+iDveWIhuaUr+WQiOW5tuiHsyBtYXN0ZXI8L3RleHQ+JiN4YTsmI3hhOyAgPGNpcmNsZSBjeD0iMTMwMCIgY3k9IjIxNSIgcj0iMzEiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzdDM0FFRCIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPiYjeGE7ICA8Y2lyY2xlIGN4PSIxMzAwIiBjeT0iMjE1IiByPSIxOCIgZmlsbD0iIzdDM0FFRCIvPiYjeGE7ICA8dGV4dCB4PSIxMzAwIiB5PSIyMTYiIGNsYXNzPSJzdGVwIj44PC90ZXh0PiYjeGE7ICA8dGV4dCB4PSIxMzAwIiB5PSIyNzUiIGNsYXNzPSJub2RlLWxhYmVsIj7miZPmoIfnrb48L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjEzMDAiIHk9IjI5OSIgY2xhc3M9Im5vZGUtbm90ZSI+5Y+R5biD54mI5pysIFRhZzwvdGV4dD4mI3hhOyYjeGE7ICA8Y2lyY2xlIGN4PSIxNDEwIiBjeT0iMjE1IiByPSIzMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjN0MzQUVEIiBzdHJva2Utd2lkdGg9IjciIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+JiN4YTsgIDxjaXJjbGUgY3g9IjE0MTAiIGN5PSIyMTUiIHI9IjE4IiBmaWxsPSIjN0MzQUVEIi8+JiN4YTsgIDx0ZXh0IHg9IjE0MTAiIHk9IjIxNiIgY2xhc3M9InN0ZXAiPjk8L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjE0MTAiIHk9IjI3NSIgY2xhc3M9Im5vZGUtbGFiZWwiPuiHquWKqOe8luivkTwvdGV4dD4mI3hhOyAgPHRleHQgeD0iMTQxMCIgeT0iMjk5IiBjbGFzcz0ibm9kZS1ub3RlIj5DSSDmtYHmsLTnur88L3RleHQ+JiN4YTsmI3hhOyAgPGNpcmNsZSBjeD0iMTUxMCIgY3k9IjIxNSIgcj0iMzQiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzdDM0FFRCIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPiYjeGE7ICA8Y2lyY2xlIGN4PSIxNTEwIiBjeT0iMjE1IiByPSIyMCIgZmlsbD0iIzdDM0FFRCIvPiYjeGE7ICA8dGV4dCB4PSIxNTEwIiB5PSIyMTYiIGNsYXNzPSJzdGVwIj4xMDwvdGV4dD4mI3hhOyAgPHRleHQgeD0iMTUxMCIgeT0iMjc1IiBjbGFzcz0ibm9kZS1sYWJlbCI+6Ieq5Yqo6YOo572yPC90ZXh0PiYjeGE7ICA8dGV4dCB4PSIxNTEwIiB5PSIyOTkiIGNsYXNzPSJub2RlLW5vdGUiPuWPkeW4g+ebruagh+eOr+WigzwvdGV4dD4mI3hhOyYjeGE7ICAmI3hhOyAgPGNpcmNsZSBjeD0iNzIwIiBjeT0iNDE1IiByPSIzMSIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDU5NjY5IiBzdHJva2Utd2lkdGg9IjciIGZpbHRlcj0idXJsKCNzaGFkb3cpIi8+JiN4YTsgIDxjaXJjbGUgY3g9IjcyMCIgY3k9IjQxNSIgcj0iMTgiIGZpbGw9IiMwNTk2NjkiLz4mI3hhOyAgPHRleHQgeD0iNzIwIiB5PSI0MTYiIGNsYXNzPSJzdGVwIj40PC90ZXh0PiYjeGE7ICA8dGV4dCB4PSI3MjAiIHk9IjM2NiIgY2xhc3M9Im5vZGUtbGFiZWwiPuWQiOW5tuiHsyBkZXZlbG9wPC90ZXh0PiYjeGE7JiN4YTsgIDxjaXJjbGUgY3g9IjkwMCIgY3k9IjQxNSIgcj0iMzEiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPiYjeGE7ICA8Y2lyY2xlIGN4PSI5MDAiIGN5PSI0MTUiIHI9IjE4IiBmaWxsPSIjMDU5NjY5Ii8+JiN4YTsgIDx0ZXh0IHg9IjkwMCIgeT0iNDE2IiBjbGFzcz0ic3RlcCI+NTwvdGV4dD4mI3hhOyAgPHRleHQgeD0iOTAwIiB5PSI0NzUiIGNsYXNzPSJub2RlLWxhYmVsIj7pg6jnvbLmtYvor5Xnjq/looM8L3RleHQ+JiN4YTsmI3hhOyAgPGNpcmNsZSBjeD0iMTA4MCIgY3k9IjQxNSIgcj0iMzEiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPiYjeGE7ICA8Y2lyY2xlIGN4PSIxMDgwIiBjeT0iNDE1IiByPSIxOCIgZmlsbD0iIzA1OTY2OSIvPiYjeGE7ICA8dGV4dCB4PSIxMDgwIiB5PSI0MTYiIGNsYXNzPSJzdGVwIj42PC90ZXh0PiYjeGE7ICA8dGV4dCB4PSIxMDgwIiB5PSI0NzUiIGNsYXNzPSJub2RlLWxhYmVsIj7mtYvor5XpgJrov4c8L3RleHQ+JiN4YTsmI3hhOyAgJiN4YTsgIDxjaXJjbGUgY3g9IjUwMCIgY3k9IjYxNSIgcj0iMzEiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzI1NjNFQiIgc3Ryb2tlLXdpZHRoPSI3IiBmaWx0ZXI9InVybCgjc2hhZG93KSIvPiYjeGE7ICA8Y2lyY2xlIGN4PSI1MDAiIGN5PSI2MTUiIHI9IjE4IiBmaWxsPSIjMjU2M0VCIi8+JiN4YTsgIDx0ZXh0IHg9IjUwMCIgeT0iNjE2IiBjbGFzcz0ic3RlcCI+MjwvdGV4dD4mI3hhOyAgPHRleHQgeD0iNTAwIiB5PSI2NzUiIGNsYXNzPSJub2RlLWxhYmVsIj7liJvlu7rlip/og73liIbmlK88L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjUwMCIgeT0iNjk5IiBjbGFzcz0ibm9kZS1ub3RlIj7ku44gbWFzdGVyIOaLieWHujwvdGV4dD4mI3hhOyYjeGE7ICA8Y2lyY2xlIGN4PSI2NTAiIGN5PSI2MTUiIHI9IjMxIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMyNTYzRUIiIHN0cm9rZS13aWR0aD0iNyIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4mI3hhOyAgPGNpcmNsZSBjeD0iNjUwIiBjeT0iNjE1IiByPSIxOCIgZmlsbD0iIzI1NjNFQiIvPiYjeGE7ICA8dGV4dCB4PSI2NTAiIHk9IjYxNiIgY2xhc3M9InN0ZXAiPjM8L3RleHQ+JiN4YTsgIDx0ZXh0IHg9IjY1MCIgeT0iNjc1IiBjbGFzcz0ibm9kZS1sYWJlbCI+5byA5Y+R5a6M5oiQPC90ZXh0PiYjeGE7ICA8dGV4dCB4PSI2NTAiIHk9IjY5OSIgY2xhc3M9Im5vZGUtbm90ZSI+5o+Q5Lqk5Yqf6IO95Luj56CBPC90ZXh0PiYjeGE7JiN4YTsgICYjeGE7ICA8cGF0aCBkPSJNMzkwIDI0MCBDNDEwIDMzMCA0NDUgNTE1IDQ4NiA1ODUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1NjNFQiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctZmVhdHVyZSkiLz4mI3hhOyAgPHRleHQgeD0iNDYyIiB5PSIzNjAiIGNsYXNzPSJmbG93LWxhYmVsIj7ku44gbWFzdGVyIOWIm+W7uuWKn+iDveWIhuaUrzwvdGV4dD4mI3hhOyYjeGE7ICA8cGF0aCBkPSJNNjY1IDU4NSBDNjc2IDUzNSA2OTAgNDg1IDcxMCA0NDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA1OTY2OSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYXJyb3ctZGV2ZWxvcCkiLz4mI3hhOyAgPHRleHQgeD0iNzQwIiB5PSI1MjYiIGNsYXNzPSJmbG93LWxhYmVsIj7lip/og73ku6PnoIHmj5DkuqQgZGV2ZWxvcDwvdGV4dD4mI3hhOyYjeGE7ICA8cGF0aCBkPSJNMTEwMCA2MTUgQzExMTUgNDgwIDExNDAgMzMwIDExODAgMjQ2IiBmaWxsPSJub25lIiBzdHJva2U9IiM3QzNBRUQiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2Fycm93LW1hc3RlcikiLz4mI3hhOyAgPHRleHQgeD0iMTIxNSIgeT0iMzUwIiBjbGFzcz0iZmxvdy1sYWJlbCI+5rWL6K+V6YCa6L+H5ZCO77yM55Sx5Yqf6IO95YiG5pSv5ZCI5bm26IezIG1hc3RlcjwvdGV4dD4mI3hhOyYjeGE7ICAmI3hhOyAgPHJlY3QgeD0iMTI2MCIgeT0iMTQ1IiB3aWR0aD0iMzEwIiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiNFREU5RkUiLz4mI3hhOyAgPHRleHQgeD0iMTQxNSIgeT0iMTYzIiBjbGFzcz0iZmxvdy1sYWJlbCIgZmlsbD0iIzZEMjhEOSI+VGFnIOinpuWPkeiHquWKqOWMluWPkeW4g+a1geawtOe6vzwvdGV4dD4mI3hhOyYjeGE7ICAmI3hhOyAgPHJlY3QgeD0iNzAiIHk9Ijc3MCIgd2lkdGg9IjE0NjAiIGhlaWdodD0iODIiIHJ4PSIxOCIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1vcGFjaXR5PSIwLjg2IiBzdHJva2U9IiNDQkQ1RTEiLz4mI3hhOyAgPHRleHQgeD0iMTA1IiB5PSI4MjAiIGNsYXNzPSJsZWdlbmQiPuWbvuS+izwvdGV4dD4mI3hhOyAgPGxpbmUgeDE9IjE4MCIgeTE9IjgxMiIgeDI9IjI1MCIgeTI9IjgxMiIgc3Ryb2tlPSIjNjQ3NDhCIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPiYjeGE7ICA8dGV4dCB4PSIyNzAiIHk9IjgxOCIgY2xhc3M9ImxlZ2VuZCI+5YiG5pSvPC90ZXh0PiYjeGE7ICA8Y2lyY2xlIGN4PSIzOTAiIGN5PSI4MTIiIHI9IjE3IiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMyNTYzRUIiIHN0cm9rZS13aWR0aD0iNSIvPiYjeGE7ICA8dGV4dCB4PSI0MjUiIHk9IjgxOCIgY2xhc3M9ImxlZ2VuZCI+54q25oCB6IqC54K5PC90ZXh0PiYjeGE7ICA8bGluZSB4MT0iNTYwIiB5MT0iODEyIiB4Mj0iNjUwIiB5Mj0iODEyIiBzdHJva2U9IiMyNTYzRUIiIHN0cm9rZS13aWR0aD0iNSIgbWFya2VyLWVuZD0idXJsKCNhcnJvdy1mZWF0dXJlKSIvPiYjeGE7ICA8dGV4dCB4PSI2NzUiIHk9IjgxOCIgY2xhc3M9ImxlZ2VuZCI+5Luj56CB5rWB5ZCRPC90ZXh0PiYjeGE7ICA8dGV4dCB4PSI4NTAiIHk9IjgxOCIgY2xhc3M9ImxlZ2VuZCI+5YiG5pSv6Imy77yaPC90ZXh0PiYjeGE7ICA8Y2lyY2xlIGN4PSI5NDUiIGN5PSI4MTIiIHI9IjgiIGZpbGw9IiM3QzNBRUQiLz4mI3hhOyAgPHRleHQgeD0iOTYzIiB5PSI4MTgiIGNsYXNzPSJsZWdlbmQiPm1hc3RlcjwvdGV4dD4mI3hhOyAgPGNpcmNsZSBjeD0iMTA3NSIgY3k9IjgxMiIgcj0iOCIgZmlsbD0iIzA1OTY2OSIvPiYjeGE7ICA8dGV4dCB4PSIxMDkzIiB5PSI4MTgiIGNsYXNzPSJsZWdlbmQiPmRldmVsb3A8L3RleHQ+JiN4YTsgIDxjaXJjbGUgY3g9IjEyMzUiIGN5PSI4MTIiIHI9IjgiIGZpbGw9IiMyNTYzRUIiLz4mI3hhOyAgPHRleHQgeD0iMTI1MyIgeT0iODE4IiBjbGFzcz0ibGVnZW5kIj7lip/og73liIbmlK88L3RleHQ+JiN4YTs8L3N2Zz4=;" value="" vertex="1">
+          <mxGeometry height="675" width="1200" x="175" y="1600" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

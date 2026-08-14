@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" role="img" aria-labelledby="title desc">
+  <title id="title">订阅与管理平台部署流程图</title>
+  <desc id="desc">订阅平台和管理平台分别访问对象存储中的静态资源，对象存储再连接位于 113.240.112.67 云主机上的 Nginx、GeoServer、PostgreSQL、Redis、RabbitMQ 第三方服务，最终连接后台 API 服务。</desc>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#00C8FF" stroke-opacity=".035" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="blueGlow" cx="0" cy=".5" r=".85">
+      <stop offset="0" stop-color="#0064DC" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#0064DC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlowBg" cx="1" cy="0" r=".8">
+      <stop offset="0" stop-color="#00C8FF" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#00C8FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leftAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00C8FF" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#00C8FF"/>
+      <stop offset=".7" stop-color="#FF7040"/>
+      <stop offset="1" stop-color="#FF7040" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#00040D" flood-opacity=".42"/>
+    </filter>
+    <filter id="smallShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#00040D" flood-opacity=".34"/>
+    </filter>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#00C8FF"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#FF7040"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#00E5A0"/>
+    </marker>
+    <style>
+      text { font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",Arial,sans-serif; }
+      .mono { font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace; }
+      .eyebrow { fill:#00C8FF; font-size:12px; font-weight:600; letter-spacing:2.7px; }
+      .title { fill:#E0EAF8; font-size:28px; font-weight:800; }
+      .subtitle { fill:#6F83A8; font-size:12px; }
+      .section { fill:#8899BB; font-size:12px; font-weight:600; letter-spacing:1.5px; }
+      .group-title { fill:#E0EAF8; font-size:17px; font-weight:700; }
+      .card-title { fill:#E0EAF8; font-size:15px; font-weight:700; }
+      .card-sub { fill:#8899BB; font-size:11px; }
+      .tiny { fill:#5E7195; font-size:10px; }
+      .url { fill:#9DB0D0; font-size:11px; }
+      .panel { fill:#FFFFFF; fill-opacity:.025; stroke:#00C8FF; stroke-opacity:.15; stroke-width:1.2; }
+      .cyan-card { fill:#00C8FF; fill-opacity:.055; stroke:#00C8FF; stroke-opacity:.32; stroke-width:1.1; }
+      .orange-card { fill:#FF7040; fill-opacity:.06; stroke:#FF7040; stroke-opacity:.34; stroke-width:1.1; }
+      .green-card { fill:#00E5A0; fill-opacity:.055; stroke:#00E5A0; stroke-opacity:.30; stroke-width:1.1; }
+      .line-cyan { fill:none; stroke:#00C8FF; stroke-opacity:.72; stroke-width:1.8; marker-end:url(#arrowCyan); }
+      .line-orange { fill:none; stroke:#FF7040; stroke-opacity:.72; stroke-width:1.8; marker-end:url(#arrowOrange); }
+      .line-green { fill:none; stroke:#00E5A0; stroke-opacity:.72; stroke-width:1.8; marker-end:url(#arrowGreen); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="720" fill="#060B18"/>
+  <rect width="1440" height="720" fill="url(#grid)"/>
+  <rect width="1440" height="720" fill="url(#blueGlow)"/>
+  <rect width="1440" height="720" fill="url(#cyanGlowBg)"/>
+  <rect x="0" width="5" height="720" fill="url(#leftAccent)"/>
+
+  <g aria-label="标题">
+    <text x="54" y="46" class="eyebrow mono">PLATFORM SERVICE FLOW</text>
+    <text x="54" y="81" class="title">订阅与管理平台部署流程</text>
+    <text x="54" y="105" class="subtitle">静态资源访问 · 数据服务 · 后台业务处理</text>
+    <g transform="translate(1238 52)">
+      <circle cx="0" cy="0" r="4" fill="#00E5A0"/>
+      <text x="14" y="4" class="eyebrow mono" fill="#00E5A0">DEPLOYED</text>
+    </g>
+  </g>
+
+  <!-- Main flow connectors -->
+  <g aria-label="流程连线">
+    <path d="M380 312H510" class="line-cyan"/>
+    <path d="M380 466H510" class="line-cyan"/>
+    <path d="M824 330H900" class="line-orange"/>
+    <path d="M1140 363V405" class="line-green"/>
+  </g>
+
+  <!-- Web access -->
+  <g filter="url(#shadow)" aria-label="Web 访问入口">
+    <rect x="54" y="145" width="360" height="500" rx="20" class="panel"/>
+    <text x="78" y="181" class="section mono">01 · WEB ACCESS</text>
+    <text x="78" y="212" class="group-title">Web 访问入口</text>
+    <text x="78" y="232" class="card-sub">公网 HTTPS 访问</text>
+
+    <g transform="translate(88 254)" filter="url(#smallShadow)">
+      <rect x="0" y="0" width="292" height="116" rx="13" class="cyan-card"/>
+      <circle cx="22" cy="23" r="4" fill="#00C8FF"/>
+      <text x="36" y="28" class="card-title">订阅平台访问</text>
+      <text x="22" y="61" class="url mono">https://monitor.sensekernel.com</text>
+      <text x="22" y="87" class="tiny">监测订阅 · 静态页面入口</text>
+    </g>
+
+    <g transform="translate(88 408)" filter="url(#smallShadow)">
+      <rect x="0" y="0" width="292" height="116" rx="13" class="cyan-card"/>
+      <circle cx="22" cy="23" r="4" fill="#00C8FF"/>
+      <text x="36" y="28" class="card-title">管理平台访问</text>
+      <text x="22" y="61" class="url mono">https://manage.sensekernel.com</text>
+      <text x="22" y="87" class="tiny">运营管理 · 后台页面入口</text>
+    </g>
+
+    <g transform="translate(88 572)">
+      <rect width="92" height="26" rx="6" fill="#00C8FF" fill-opacity=".08" stroke="#00C8FF" stroke-opacity=".18"/>
+      <text x="46" y="17" text-anchor="middle" class="tiny mono" fill="#00C8FF">HTTPS</text>
+      <rect x="104" width="78" height="26" rx="6" fill="#00E5A0" fill-opacity=".07" stroke="#00E5A0" stroke-opacity=".18"/>
+      <text x="143" y="17" text-anchor="middle" class="tiny mono" fill="#00E5A0">TLS</text>
+    </g>
+  </g>
+
+  <!-- Object storage -->
+  <g filter="url(#shadow)" aria-label="对象存储服务">
+    <rect x="464" y="145" width="360" height="500" rx="20" class="panel"/>
+    <text x="488" y="181" class="section mono">02 · OBJECT STORAGE</text>
+    <text x="488" y="212" class="group-title">对象存储服务</text>
+    <text x="488" y="232" class="card-sub">前端构建产物 · 静态资源托管</text>
+
+    <g transform="translate(510 250)" filter="url(#smallShadow)">
+      <rect width="270" height="125" rx="13" class="cyan-card"/>
+      <path d="M22 24h24v12H22zM26 20h16" fill="none" stroke="#00C8FF" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="60" y="31" class="card-title">订阅平台 Bucket</text>
+      <text x="22" y="66" class="card-sub">前端静态资源</text>
+      <text x="22" y="92" class="tiny mono">MONITOR WEB ASSETS</text>
+    </g>
+
+    <g transform="translate(510 404)" filter="url(#smallShadow)">
+      <rect width="270" height="125" rx="13" class="cyan-card"/>
+      <path d="M22 24h24v12H22zM26 20h16" fill="none" stroke="#00C8FF" stroke-width="1.6" stroke-linecap="round"/>
+      <text x="60" y="31" class="card-title">管理平台 Bucket</text>
+      <text x="22" y="66" class="card-sub">前端静态资源</text>
+      <text x="22" y="92" class="tiny mono">MANAGE WEB ASSETS</text>
+    </g>
+
+    <g transform="translate(510 572)">
+      <rect width="140" height="26" rx="6" fill="#00C8FF" fill-opacity=".08" stroke="#00C8FF" stroke-opacity=".18"/>
+      <text x="70" y="17" text-anchor="middle" class="tiny mono" fill="#00C8FF">STATIC HOSTING</text>
+    </g>
+  </g>
+
+  <!-- Third-party service host -->
+  <g filter="url(#shadow)" aria-label="第三方服务云主机">
+    <rect x="900" y="145" width="486" height="218" rx="20" fill="#FF7040" fill-opacity=".035" stroke="#FF7040" stroke-opacity=".27" stroke-width="1.2"/>
+    <text x="924" y="181" class="section mono" fill="#FF7040">03 · SERVICE HOST</text>
+    <text x="924" y="212" class="group-title">云主机 · 第三方服务</text>
+    <g transform="translate(1190 169)">
+      <rect width="170" height="30" rx="7" fill="#FF7040" fill-opacity=".08" stroke="#FF7040" stroke-opacity=".22"/>
+      <circle cx="15" cy="15" r="4" fill="#FF7040"/>
+      <text x="28" y="19" class="tiny mono" fill="#FF7040">113.240.112.67</text>
+    </g>
+
+    <g transform="translate(944 234)" filter="url(#smallShadow)">
+      <rect width="398" height="94" rx="13" class="orange-card"/>
+      <circle cx="23" cy="24" r="4" fill="#FF7040"/>
+      <text x="38" y="29" class="card-title">第三方服务</text>
+      <text x="23" y="58" class="card-sub">Nginx · GeoServer · PostgreSQL · Redis · RabbitMQ</text>
+      <text x="23" y="78" class="tiny mono">GEOSPATIAL / DATA / CACHE / MQ</text>
+    </g>
+  </g>
+
+  <!-- Backend host -->
+  <g filter="url(#shadow)" aria-label="后台服务云主机">
+    <rect x="900" y="405" width="486" height="240" rx="20" fill="#00E5A0" fill-opacity=".028" stroke="#00E5A0" stroke-opacity=".25" stroke-width="1.2"/>
+    <text x="924" y="441" class="section mono" fill="#00E5A0">04 · APPLICATION HOST</text>
+    <text x="924" y="472" class="group-title">云主机 · 应用服务</text>
+
+    <g transform="translate(944 496)" filter="url(#smallShadow)">
+      <rect width="398" height="106" rx="13" class="green-card"/>
+      <circle cx="23" cy="24" r="4" fill="#00E5A0"/>
+      <text x="38" y="29" class="card-title">后台服务</text>
+      <text x="23" y="62" class="card-sub">API · 认证鉴权 · 业务处理</text>
+      <text x="23" y="84" class="tiny mono">APPLICATION SERVICE</text>
+    </g>
+  </g>
+
+  <!-- Footer legend -->
+  <g transform="translate(54 688)" aria-label="图例">
+    <circle cx="4" cy="0" r="4" fill="#00C8FF"/>
+    <text x="16" y="4" class="tiny">访问与静态资源</text>
+    <circle cx="133" cy="0" r="4" fill="#FF7040"/>
+    <text x="145" y="4" class="tiny">第三方数据服务</text>
+    <circle cx="266" cy="0" r="4" fill="#00E5A0"/>
+    <text x="278" y="4" class="tiny">后台运行服务</text>
+    <text x="1330" y="4" text-anchor="end" class="tiny mono">SENSEKERNEL · SERVICE FLOW</text>
+  </g>
+</svg>
